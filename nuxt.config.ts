@@ -102,6 +102,7 @@ export default defineNuxtConfig({
   routeRules: {
     '/': { prerender: true },
     '/posts/**': { prerender: true },
+    '/talks': { prerender: true },
     '/feed.*': { prerender: true },
     ...legacyRouteRules,
   },

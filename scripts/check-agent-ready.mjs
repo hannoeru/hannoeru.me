@@ -11,7 +11,7 @@ const markdownAccept = 'text/markdown'
 const browserAccept = 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
 const newestPath = '/posts/control-lg-webos-tv-with-apple-remote-home-assistant'
 const chinesePath = '/posts/vue-js-veevalidate-3-chinese-language'
-const pages = ['/', '/posts', newestPath, chinesePath]
+const pages = ['/', '/posts', '/talks', newestPath, chinesePath]
 
 const listener = createServer()
 listener.listen(0, '127.0.0.1')
@@ -78,10 +78,12 @@ test('Markdown matches the generated twin files and expands the component-backed
     assert.equal(await checkRepresentation(await request(path, { accept: markdownAccept }), 'markdown', path), await readFile(file, 'utf8'), path)
   }
   const home = await (await request('/', { accept: markdownAccept })).text()
-  assert.match(home, /^# Han is building developer tools in Tokyo\.\n\nSoftware Engineer · Tokyo, Japan\n\n- \[Read posts\]\(https:\/\/hannoeru\.me\/posts\)\n\nOpen source:\n\n- \[vite-plugin-pages\]\(https:\/\/github\.com\/hannoeru\/vite-plugin-pages\)\n- \[UnoCSS\]\(https:\/\/unocss\.dev\/\)\n- \[More\]\(https:\/\/github\.com\/hannoeru\)\n\nHi, I'm Han/m)
+  assert.match(home, /^# Han is building developer tools in Tokyo\.\n\nSoftware Engineer · Tokyo, Japan\n\n- \[Read posts\]\(https:\/\/hannoeru\.me\/posts\)\n- \[Talks\]\(https:\/\/hannoeru\.me\/talks\)\n\nOpen source:\n\n- \[vite-plugin-pages\]\(https:\/\/github\.com\/hannoeru\/vite-plugin-pages\)\n- \[UnoCSS\]\(https:\/\/unocss\.dev\/\)\n- \[More\]\(https:\/\/github\.com\/hannoeru\)\n\nHi, I'm Han/m)
   assert.doesNotMatch(home, /Recent posts/)
   const archive = await (await request('/posts', { accept: markdownAccept })).text()
   assert.equal(archive.match(/^- \d{4}-\d{2}-\d{2}\. \[/gm)?.length, 35)
+  const talks = await (await request('/talks', { accept: markdownAccept })).text()
+  assert.deepEqual(talks.match(/^## .+$/gm)?.slice(0, 4), ['## Why Your Agent Writes Trash', '## Bringing OpenTelemetry to Nuxt 3', '## Trunk-based Development with AWS CDK', '## Journey to becoming an Open Source Contributor'])
   const chinese = await (await request(chinesePath, { accept: markdownAccept })).text()
   assert.match(chinese, /```js \[main.js\]/)
   for (const text of [home, archive])
@@ -100,7 +102,7 @@ test('HTML validators do not produce a Markdown 304', async () => {
 
 test('legacy redirects, trailing slashes, and unknown pages behave like HTML', async () => {
   const legacy = encodeURI('/posts/【vue-js】veevalidate-3-0-使用方法＆導入中文語系')
-  for (const path of [legacy, '/posts/', `${newestPath}/`, '/bookmarks', '/posts/not-a-real-post', '/not-a-real-page', '/posts/%']) {
+  for (const path of [legacy, '/posts/', `${newestPath}/`, '/talks/', '/bookmarks', '/posts/not-a-real-post', '/not-a-real-page', '/posts/%']) {
     const html = await request(path, { accept: browserAccept })
     const markdown = await request(path, { accept: markdownAccept })
     assert.equal(markdown.status, html.status, path)

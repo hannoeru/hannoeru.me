@@ -17,7 +17,7 @@ test('home replaces the identity component and keeps the authored text', () => {
   assert.ok(markdown.includes([
     '# Han is building developer tools in Tokyo.',
     'Software Engineer · Tokyo, Japan',
-    '- [Read posts](https://hannoeru.me/posts)',
+    '- [Read posts](https://hannoeru.me/posts)\n- [Talks](https://hannoeru.me/talks)',
     'Open source:',
     '- [vite-plugin-pages](https://github.com/hannoeru/vite-plugin-pages)\n- [UnoCSS](https://unocss.dev/)\n- [More](https://github.com/hannoeru)',
     'Hi, I\'m Han.',

@@ -7,13 +7,14 @@ test('the palette offers the real routes and the theme toggle', () => {
   assert.deepEqual(paletteCommands, [
     { label: 'Home', action: { kind: 'navigate', path: '/' } },
     { label: 'Posts', action: { kind: 'navigate', path: '/posts' } },
+    { label: 'Talks', action: { kind: 'navigate', path: '/talks' } },
     { label: 'Toggle theme', action: { kind: 'theme' } },
   ])
 })
 
 test('commands match their labels like post titles', () => {
   assert.deepEqual(paletteCommands.filter(command => matchesPost({ title: command.label }, 'THEME')).map(command => command.label), ['Toggle theme'])
-  assert.equal(paletteCommands.filter(command => matchesPost({ title: command.label }, '')).length, 3)
+  assert.equal(paletteCommands.filter(command => matchesPost({ title: command.label }, '')).length, 4)
 })
 
 test('metadata search matches ASCII case under the Turkish default locale', (t) => {

@@ -67,8 +67,8 @@ The font stylesheet does not block rendering. A `preload` link loads the Google 
 
 - `site-shell` is `min(100% - 3rem, 68rem)` wide and centered. Under 560px, it is `100% - 2.5rem` wide.
 - The reading column (`reading-column`) is 40rem wide at most. Articles, the post list, and the home biography use it. The home hero uses the full shell width.
-- The header shows HOME and POSTS as underlined labels. Links that are not current use the muted color. The current link uses the heading color. The home page has no header navigation. The search and theme buttons are at the right on all pages.
-- The search button opens the command palette (`CommandPalette.vue`). It has one input and one list with two groups: commands (Home, Posts, Toggle theme) and posts. The input filters both groups. The arrow keys move the highlight and Enter runs the highlighted row. Post rows are links, so a modifier click opens the post in a new tab. The site has no single-key shortcuts.
+- The header shows HOME, POSTS, and TALKS as underlined labels. Links that are not current use the muted color. The current link uses the heading color. The home page has no header navigation. The search and theme buttons are at the right on all pages.
+- The search button opens the command palette (`CommandPalette.vue`). It has one input and one list with two groups: commands (Home, Posts, Talks, Toggle theme) and posts. The input filters both groups. The arrow keys move the highlight and Enter runs the highlighted row. Post rows are links, so a modifier click opens the post in a new tab. The site has no single-key shortcuts.
 
 ## Pages
 
@@ -78,7 +78,7 @@ The font stylesheet does not block rendering. A `preload` link loads the Google 
 
 1. The heading "Han is building developer tools in Tokyo." "developer tools" links to Han's GitHub profile. The heading size is `clamp(3rem, 9vw, 6.5rem)`. The link underline is `.045em` thick, in the muted color, and becomes the heading color on hover.
 2. The status line "Software Engineer · Tokyo, Japan".
-3. A two-column link grid. The left column has Read posts. The right column has the label "Open source", then vite-plugin-pages, UnoCSS, and a muted More link. Under 560px, the grid has one column.
+3. A two-column link grid. The left column has Read posts and Talks. The right column has the label "Open source", then vite-plugin-pages, UnoCSS, and a muted More link. Under 560px, the grid has one column.
 
 The biography from `content/index.md` comes after the hero.
 
@@ -92,6 +92,11 @@ The avatar is not on the page. `public/avatar.png` stays because the SEO image t
 - The title is the post link. "Read more" is a second link with `aria-label="Read more: <title>"`. The two links are not nested.
 - Rows have no thumbnails. The list query does not select `image`.
 - The tag filter shows next to the page title.
+
+### Talks
+
+- `content/talks.md` is plain Markdown with no component. Each talk is an `##` heading, newest first, then a line with the date, the event, and the language, then a description.
+- The page title uses the same display style as the post list.
 
 ### Article
 

@@ -14,6 +14,7 @@
     <div class="hero-links">
       <ul class="hero-link-list">
         <li><NuxtLink to="/posts">Read posts</NuxtLink></li>
+        <li><NuxtLink to="/talks">Talks</NuxtLink></li>
       </ul>
       <div>
         <p id="open-source" class="body-color">
