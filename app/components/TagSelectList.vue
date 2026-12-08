@@ -23,7 +23,7 @@ function removeTag(tag: string) {
 </script>
 
 <template>
-  <div v-if="tags.length" class="tag-filter">
+  <div v-if="tags.length" class="inline-flex flex-wrap items-center gap-x-4 gap-y-2 small-label pb-2">
     <span class="muted">Filtered by</span>
     <TagLabel
       v-for="tag in tags"
@@ -34,7 +34,7 @@ function removeTag(tag: string) {
     >
       {{ tag }}
     </TagLabel>
-    <NuxtLink v-if="tags.length > 1" :to="{ query: clearQuery }" class="section-link">
+    <NuxtLink v-if="tags.length > 1" :to="{ query: clearQuery }" class="small-label muted underline-link">
       Clear all
     </NuxtLink>
   </div>

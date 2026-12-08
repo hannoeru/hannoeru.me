@@ -57,16 +57,16 @@ const status = computed(() => {
     </li>
   </ul>
   <div v-else class="post-archive">
-    <p class="archive-status" role="status">
+    <p class="small-label muted mb-14" role="status">
       {{ status }}
     </p>
     <section
       v-for="group in postGroups"
       :key="group.year"
       :aria-labelledby="`posts-${group.year}`"
-      class="post-year"
+      class="mb-20 last-of-type:mb-0"
     >
-      <h2 :id="`posts-${group.year}`" class="section-heading section-label">
+      <h2 :id="`posts-${group.year}`" class="flex items-baseline justify-between gap-4 mb-10 small-label muted">
         {{ group.year }} · {{ countLabel(group.entries.length) }}
       </h2>
       <ul class="post-list">

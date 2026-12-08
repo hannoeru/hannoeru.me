@@ -29,13 +29,13 @@ const neighbors = computed(() => {
       :key="rel"
       :to="post.path"
       :rel="rel"
-      class="surround-link"
+      class="flex flex-col gap-1 leading-[1.5]"
       :class="rel === 'next' && 'sm:col-start-2 sm:items-end sm:text-right'"
     >
       <span class="small-label muted">
         <span v-if="rel === 'prev'" aria-hidden="true">← </span>{{ label }}<span v-if="rel === 'next'" aria-hidden="true"> →</span>
       </span>
-      <span class="surround-title">{{ post.title }}</span>
+      <span class="font-sans text-[1.125rem] tracking-[-.03em] heading-color underline decoration-1 underline-offset-[.2em] decoration-muted-light dark:decoration-muted-dark transition-colors duration-150 hover:decoration-heading-light dark:hover:decoration-heading-dark">{{ post.title }}</span>
     </NuxtLink>
   </nav>
 </template>

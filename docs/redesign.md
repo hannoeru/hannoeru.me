@@ -15,7 +15,7 @@ The style has these parts:
 
 ## Tokens
 
-`uno.config.ts` defines the colors in `theme.colors`. UnoCSS shortcuts in the same file apply them.
+`uno.config.ts` defines the colors in `theme.colors`. Utilities in the Vue files apply them. Shortcuts in the same file group the utilities that two or more places use.
 
 | Token | Dark | Light |
 | --- | --- | --- |
@@ -54,18 +54,18 @@ The site loads Geist (400, 500) as `font-sans` and Geist Mono (400, 500) as `fon
 
 | Role | Style |
 | --- | --- |
-| Base text (`site-body`) | Geist Mono, `.9375rem`, letter spacing `.04em`, line height 1.8 |
+| Base text (the `<body>` classes in `app/app.vue`) | Geist Mono, `.9375rem`, letter spacing `.04em`, line height 1.8 |
 | Display (`display-text`): home hero, page titles, post titles in lists, prose headings | Geist, weight 400, letter spacing `-.03em`, heading color. Prose `h2` to `h6` use weight 500. |
 | Small labels (`small-label`): navigation, section labels, footer, tags, "read more" | Geist Mono, `.8125rem`, uppercase, letter spacing `.08em` |
 | Dates (`post-time`) | Same size and spacing as small labels, but not uppercase. The format is `YYYY.MM.DD`. |
 
-Text in Chinese, Japanese, or Korean has a letter spacing of 0. The `:lang(zh)`, `:lang(ja)`, and `:lang(ko)` rule in `site-body` applies to each post row and article with one of these `lang` values.
+Text in Chinese, Japanese, or Korean has a letter spacing of 0. The important `:lang(zh)`, `:lang(ja)`, and `:lang(ko)` rule in the `<body>` classes applies to each post row and article with one of these `lang` values. It also overrides the tracking of titles in these elements.
 
 The font stylesheet does not block rendering. A `preload` link loads the Google Fonts CSS. Its `onload` handler then adds a stylesheet link. Unhead does not manage that second link. Unhead resets the attributes of the links that it manages, so a `media="print"` link that changes to `media="all"` on load goes back to `print`. With that pattern, the web fonts never apply.
 
 ## Layout
 
-- `site-shell` is `min(100% - 3rem, 68rem)` wide and centered. Under 560px, it is `100% - 2.5rem` wide.
+- The page shell in `app/layouts/default.vue` is `min(100% - 3rem, 68rem)` wide and centered. Under 560px, it is `100% - 2.5rem` wide.
 - The reading column (`reading-column`) is 40rem wide at most. Articles, the post list, and the home biography use it. The home hero uses the full shell width.
 - The header shows HOME, POSTS, and TALKS as underlined labels. Links that are not current use the muted color. The current link uses the heading color. The home page has no header navigation. The search and theme buttons are at the right on all pages.
 - The search button opens the command palette (`CommandPalette.vue`). It has one input and one list with two groups: commands (Home, Posts, Talks, Toggle theme) and posts. The input filters both groups. The arrow keys move the highlight and Enter runs the highlighted row. Post rows are links, so a modifier click opens the post in a new tab. The site has no single-key shortcuts.
@@ -124,7 +124,7 @@ The footer has GitHub, X, and RSS as underlined small labels. Pages other than h
 - Post rows without thumbnails, and separate title and "read more" links.
 - The 560px rules for the shell, the hero link grid, code lines, and the copy button.
 - Focus outlines, selection, scrollbars, and reduced motion.
-- That the app or another shortcut uses each shortcut.
+- That each shortcut has two or more uses in the Vue files or in other shortcuts.
 
 The pages were checked in a local dev server with Chromium at 1440px and 390px wide, in the dark and light themes. The checked pages are `/`, `/posts`, `/posts/install-cloudflared-opnsense`, and `/posts/proxmox-lxc-install-docker-compose`. The last post has Chinese text and code blocks. The checks found these results:
 

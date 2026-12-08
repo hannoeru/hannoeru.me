@@ -95,20 +95,20 @@ function runCommand(command: PaletteCommand) {
 </script>
 
 <template>
-  <header class="site-header">
-    <nav v-if="route.path !== '/'" aria-label="Main navigation" class="site-nav">
+  <header class="flex items-center gap-8 pt-10 pb-24 max-sm:gap-4 max-sm:pt-6 max-sm:pb-14">
+    <nav v-if="route.path !== '/'" aria-label="Main navigation" class="flex gap-6 small-label max-sm:gap-4">
       <template v-for="command in navigationCommands" :key="command.label">
         <NuxtLink
           v-if="command.action.kind === 'navigate'"
           :to="command.action.path"
-          class="nav-link"
+          class="muted underline decoration-1 underline-offset-[.25em] py-[.65rem] transition-colors duration-150 hover:heading-color [&[aria-current]]:heading-color"
           :aria-current="route.path === command.action.path || (command.action.path === '/posts' && route.path.startsWith('/posts/')) ? 'page' : undefined"
         >
           {{ command.label }}
         </NuxtLink>
       </template>
     </nav>
-    <div class="site-tools">
+    <div class="flex items-center gap-1 ml-auto -mr-2">
       <button
         id="site-search-button"
         type="button"
@@ -133,9 +133,9 @@ function runCommand(command: PaletteCommand) {
   </header>
   <DialogRoot v-model:open="paletteOpen">
     <DialogPortal>
-      <DialogOverlay class="dialog-overlay" />
+      <DialogOverlay class="fixed inset-0 bg-overlay z-50" />
       <DialogContent
-        class="site-dialog"
+        class="fixed top-[min(15vh,7rem)] left-1/2 -translate-x-1/2 w-[min(calc(100%-2rem),36rem)] max-h-75dvh flex flex-col canvas-surface border line-color shadow-[0_1rem_4rem_#0006] z-51"
         @open-auto-focus="focusPalette"
         @close-auto-focus="restoreFocus"
         @escape-key-down="event => { if (event.isComposing) event.preventDefault() }"
