@@ -29,6 +29,6 @@ How to apply trunk-based development to infrastructure that you manage with AWS 
 
 ### Journey to becoming an Open Source Contributor
 
-2024.12.11 · [LiNKX Vue.js event](https://linkx.dev/) · English · [Slides](https://talks.hannoeru.me/2024/linkx-vue-event/)
+2024.12.11 · LiNKX Vue.js event · English · [Slides](https://talks.hannoeru.me/2024/linkx-vue-event/)
 
 How I started in open source, and what I learned from the projects.
