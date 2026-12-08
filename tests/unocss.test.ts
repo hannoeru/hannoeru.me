@@ -123,7 +123,8 @@ test('generated code descendants retain lines, highlights, and scroll geometry w
   assert.match(rule('.code-body .line.highlight'), /var\(--colors-highlight-light\)/)
   assert.match(rule('.dark .code-body .line.highlight'), /inset 2px 0.*rgb\(242 242 242/)
   assert.doesNotMatch(css, /--shiki-|\.code-body span\[style\]/)
-  assert.match(rule('.code-body'), /white-space:pre;overflow-wrap:normal;tab-size:2;overflow-x:auto/)
+  for (const declaration of ['white-space:pre;', 'overflow-wrap:normal;', 'tab-size:2;', 'overflow-x:auto;'])
+    assert.ok(rule('.code-body').includes(declaration), declaration)
   assert.match(rule('.page-content :not(pre)>code'), /box-decoration-break:clone/)
   assert.doesNotMatch(rule('.code-panel'), /border-radius/)
 })
@@ -179,4 +180,13 @@ test('every shortcut is used by the app or by another shortcut', async () => {
   const inShortcuts = Object.values(shortcuts).join(' ')
   for (const name of Object.keys(shortcuts))
     assert.ok(matched.has(name) || new RegExp(`(?:^|[\\s:])${name}(?:$|\\s)`).test(inShortcuts), `Unused shortcut ${name}`)
+})
+
+test('plain CSS properties appear only where UnoCSS has no utility', async () => {
+  const allowed = new Set(['scrollbar-color', 'text-decoration-skip-ink', 'font'])
+  const sources = [await readFile('uno.config.ts', 'utf8')]
+  for await (const path of glob('app/**/*.vue'))
+    sources.push(await readFile(path, 'utf8'))
+  const used = new Set(sources.join('\n').matchAll(/\[([a-z-]+):[^\]\s]+\]/g).map(match => match[1]))
+  assert.deepEqual([...used].filter(property => !allowed.has(property)), [])
 })

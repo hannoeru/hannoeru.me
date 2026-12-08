@@ -80,7 +80,7 @@ The font stylesheet does not block rendering. A `preload` link loads the Google 
 2. The status line "Software Engineer · Tokyo, Japan".
 3. A two-column link grid. The left column has Read posts and Talks. The right column has the label "Open source", then vite-plugin-pages, UnoCSS, and a muted More link. Under 560px, the grid has one column.
 
-The biography from `content/index.md` comes after the hero.
+The biography from `content/index.md` is the slot of `::about-me`, so it sits directly under the hero heading, before the status line.
 
 The avatar is not on the page. `public/avatar.png` stays because the SEO image tags use it.
 
@@ -95,7 +95,7 @@ The avatar is not on the page. `public/avatar.png` stays because the SEO image t
 
 ### Talks
 
-- `content/talks.md` is plain Markdown with no component. Talks are grouped by year, newest first. Each year is an `##` heading. Each talk is an `###` heading, then a line with the date, the event, and the language, then a description.
+- `content/talks.md` is plain Markdown with no component. Talks are grouped by year, newest first. Each year is an `##` heading. Each talk is an `###` heading that links to its slides on talks.hannoeru.me, then a line with the date, the event, and the language, then a description.
 - The page title uses the same display style as the post list.
 
 ### Archived posts

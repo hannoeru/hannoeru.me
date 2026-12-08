@@ -8,6 +8,9 @@
         rel="noopener noreferrer"
       >developer tools</a> in Tokyo.
     </h1>
+    <div class="hero-bio">
+      <slot />
+    </div>
     <p class="hero-status">
       Software Engineer · Tokyo, Japan
     </p>
