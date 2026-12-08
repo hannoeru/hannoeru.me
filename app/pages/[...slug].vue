@@ -50,19 +50,19 @@ if (!page.value) {
   <article
     v-if="page"
     :lang="page.lang"
-    class="page-content relative"
-    :class="isHome ? 'home-content' : 'reading-column'"
+    class="wrap-anywhere [&_:where(img,video)]:max-w-full [&_:where(img,video)]:h-auto [&_:not(pre)>code]:(py-[.1em] px-[.35em] border line-color code-surface font-mono text-[.875em] tracking-normal box-decoration-clone) relative"
+    :class="isHome ? '[&>div>:not(.hero)]:reading-column' : 'reading-column'"
   >
-    <header v-if="page.title" :class="isPost && 'page-heading'">
+    <header v-if="page.title" :class="isPost && 'mb-16'">
       <time v-if="page.date" class="post-time" :datetime="new Date(page.date).toISOString()">
         {{ formatDate(page.date) }}
       </time>
       <span v-if="page.archived" class="post-time uppercase ml-4">Archived</span>
-      <h1 v-if="isPost" class="article-title">
+      <h1 v-if="isPost" class="display-text text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.1] mt-3">
         {{ page.title }}
       </h1>
-      <div v-else class="page-title-row">
-        <h1 class="page-title">
+      <div v-else class="flex items-end flex-wrap gap-x-8 gap-y-4 mb-20 max-sm:mb-14">
+        <h1 class="display-text text-[clamp(2.75rem,6vw,4.5rem)] leading-[1.1]">
           {{ page.title }}
         </h1>
         <TagSelectList v-if="$route.path === '/posts'" />

@@ -5,7 +5,7 @@ defineProps<{
 </script>
 
 <template>
-  <button type="button" class="tag-label">
+  <button type="button" class="inline-flex items-center small-label muted underline decoration-1 underline-offset-[.25em] transition-colors duration-150 hover:heading-color">
     <span
       v-if="showClose"
       i-icon-park-outline-close-small

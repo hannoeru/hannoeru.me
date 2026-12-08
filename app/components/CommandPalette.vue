@@ -35,7 +35,7 @@ const resultCount = computed(() => commands.value.length + results.value.length)
     <ListboxFilter
       id="palette-input"
       v-model="query"
-      class="palette-input"
+      class="w-full py-4 px-5 bg-transparent border-b line-color heading-color text-[.9375rem] placeholder:muted focus:outline-none"
       type="search"
       placeholder="Search posts or type a command…"
       aria-label="Search posts and commands"
@@ -45,7 +45,7 @@ const resultCount = computed(() => commands.value.length + results.value.length)
     <p role="status" class="sr-only">
       {{ resultCount }} {{ resultCount === 1 ? 'result' : 'results' }}
     </p>
-    <ListboxContent class="palette-list">
+    <ListboxContent class="overflow-y-auto p-2">
       <ListboxGroup v-if="commands.length">
         <ListboxGroupLabel class="palette-label">
           Commands
@@ -82,7 +82,7 @@ const resultCount = computed(() => commands.value.length + results.value.length)
       </p>
       <p v-else-if="error" class="palette-status">
         Posts could not load.
-        <button type="button" class="text-link" @click="refresh()">
+        <button type="button" class="heading-color underline decoration-1 underline-offset-[.25em]" @click="refresh()">
           Try again
         </button>
       </p>
