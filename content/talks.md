@@ -7,7 +7,7 @@ description: Talks by Han.
 
 ### Why Your Agent Writes Trash
 
-2026.11.24 · Company lightning talk · English · [Slides](https://talks.hannoeru.me/2026/agent-trash-lt-11-24/)
+2026.11.24 · LiNKX internal lightning talk · English · [Slides](https://talks.hannoeru.me/2026/agent-trash-lt-11-24/)
 
 A model for where your corrections to a coding agent should go. Based on Lauren Tan's talk "All Code Is Slop (Except Mine)".
 
