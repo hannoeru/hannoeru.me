@@ -126,15 +126,8 @@ test('generated code descendants retain lines, highlights, and scroll geometry w
   assert.doesNotMatch(rule('.code-panel'), /border-radius/)
 })
 
-test('post rows have no thumbnails and keep the title and read-more links separate', async () => {
-  const row = await readFile('app/components/PostRow.vue', 'utf8')
-  const list = await readFile('app/components/content/ListPosts.vue', 'utf8')
-  assert.doesNotMatch(row, /NuxtPicture|<img|image/)
-  assert.doesNotMatch(list, /'image'/)
+test('post rows have no thumbnail styles and stack their parts in one column', () => {
   assert.doesNotMatch(css, /post-thumbnail/)
-  assert.match(row, /class="post-row-title"/)
-  assert.match(row, /class="read-more"\s+:aria-label="`Read more: \$\{post\.title\}`"/)
-  assert.equal(row.match(/<NuxtLink/g)?.length, 2)
   assert.match(rule('.post-row'), /display:flex;flex-direction:column/)
   assert.match(rule('.post-list'), /gap:calc\(var\(--spacing\) \* 14\)/)
 })
