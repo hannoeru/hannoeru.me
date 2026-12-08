@@ -153,7 +153,7 @@ test('generated media rules preserve the 560px boundary and compact controls', (
 test('generated navigation, focus, selection, scrollbars, and reduced motion remain active', () => {
   assert.match(rule('.nav-link[aria-current]'), /var\(--colors-heading-light\)/)
   assert.match(rule('.dark .tool-button:hover'), /var\(--colors-heading-dark\)/)
-  assert.match(rule('.dark .search-result:hover'), /var\(--colors-hover-dark\)/)
+  assert.match(rule('.dark .palette-item[data-highlighted]'), /var\(--colors-hover-dark\)/)
   assert.match(rule('.site-body :where(:focus-visible)'), /outline-width:2px/)
   assert.match(rule('.site-body :where(:focus-visible)'), /outline-offset:5px/)
   assert.match(rule('.dark .site-body :where(:focus-visible)'), /var\(--colors-accent-dark\)/)

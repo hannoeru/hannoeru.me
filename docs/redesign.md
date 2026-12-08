@@ -67,7 +67,8 @@ The font stylesheet does not block rendering. A `preload` link loads the Google 
 
 - `site-shell` is `min(100% - 3rem, 68rem)` wide and centered. Under 560px, it is `100% - 2.5rem` wide.
 - The reading column (`reading-column`) is 40rem wide at most. Articles, the post list, and the home biography use it. The home hero uses the full shell width.
-- The header shows HOME, POSTS, and BOOKMARKS as underlined labels. Links that are not current use the muted color. The current link uses the heading color. The search, shortcut, and theme buttons are at the right.
+- The header shows HOME and POSTS as underlined labels. Links that are not current use the muted color. The current link uses the heading color. The home page has no header navigation. The search and theme buttons are at the right on all pages.
+- The search button opens the command palette (`CommandPalette.vue`). It has one input and one list with two groups: commands (Home, Posts, Toggle theme) and posts. The input filters both groups. The arrow keys move the highlight and Enter runs the highlighted row. Post rows are links, so a modifier click opens the post in a new tab. The site has no single-key shortcuts.
 
 ## Pages
 
@@ -125,9 +126,9 @@ The pages were checked in a local dev server with Chromium at 1440px and 390px w
 - Geist and Geist Mono load. They stay loaded after a client-side navigation, and the page has one font stylesheet link.
 - No page has horizontal overflow at either width.
 - The post list has 35 rows, no images, and no nested links. The Chinese post rows have a letter spacing of `normal`.
-- `/` opens search with focus in the search field. A search for "cloudflared" finds one post.
+- The search button opens the command palette with focus in its input. A search for "cloudflared" finds one post.
 - The OPNsense tag on the article filters the post list to one post.
-- The `t` key changes the theme, and the theme stays the same after a navigation.
+- The theme button and the palette's Toggle theme command change the theme, and the theme stays the same after a navigation.
 - The article has its table of contents, share buttons, and older and newer post links.
 
 This is a check of the design, not a complete WCAG audit.
