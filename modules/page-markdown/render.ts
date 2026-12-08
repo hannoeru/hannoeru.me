@@ -39,9 +39,20 @@ export function renderRecentPosts(posts: ListedPost[], siteUrl: string): string 
   return `## Recent posts\n\n${lines.join('\n')}\n\n[All posts](${new URL('/posts', siteUrl).href})`
 }
 
+export function renderAboutMe(siteUrl: string): string {
+  const site = (path: string) => new URL(path, siteUrl).href
+  return [
+    '# Han is building developer tools in Tokyo.',
+    'Software Engineer · Tokyo, Japan',
+    `- [Read posts](${site('/posts')})\n- [Bookmarks](${site('/bookmarks')})\n- [RSS](${site('/feed.xml')})`,
+    'Open source:',
+    '- [vite-plugin-pages](https://github.com/hannoeru/vite-plugin-pages)\n- [UnoCSS](https://unocss.dev/)\n- [More](https://github.com/hannoeru)',
+  ].join('\n\n')
+}
+
 export function expandPageComponents(markdown: string, posts: ListedPost[], siteUrl: string): string {
   return markdown
-    .replace(/<about-me>\s*<\/about-me>/, '# Han（ハン）\n\nSoftware Engineer')
+    .replace(/<about-me>\s*<\/about-me>/, () => renderAboutMe(siteUrl))
     .replace(/<recent-posts>\s*<\/recent-posts>/, () => renderRecentPosts(posts, siteUrl))
     .replace(/<list-posts>\s*<\/list-posts>/, () => renderPostArchive(posts, siteUrl))
 }

@@ -14,7 +14,15 @@ test('home replaces the identity and recent posts components and keeps the autho
   const generated = '---\ncanonical_url: "https://hannoeru.me/"\n---\n\n<about-me>\n\n\n\n</about-me>\n\nHi, I\'m Han.\n\n<recent-posts>\n\n\n\n</recent-posts>\n\n---\n\nConnect with me'
   const markdown = expandPageComponents(generated, posts, siteUrl)
   assert.match(markdown, /^---\ncanonical_url/)
-  assert.match(markdown, /# Han（ハン）\n\nSoftware Engineer\n\nHi, I'm Han\./)
+  assert.ok(markdown.includes([
+    '# Han is building developer tools in Tokyo.',
+    'Software Engineer · Tokyo, Japan',
+    '- [Read posts](https://hannoeru.me/posts)\n- [Bookmarks](https://hannoeru.me/bookmarks)\n- [RSS](https://hannoeru.me/feed.xml)',
+    'Open source:',
+    '- [vite-plugin-pages](https://github.com/hannoeru/vite-plugin-pages)\n- [UnoCSS](https://unocss.dev/)\n- [More](https://github.com/hannoeru)',
+    'Hi, I\'m Han.',
+  ].join('\n\n')))
+  assert.doesNotMatch(markdown, /Han（ハン）/)
   assert.match(markdown, /## Recent posts\n\n- 2026-01-07\. \[Post 0\]\(https:\/\/hannoeru\.me\/posts\/p0\)/)
   assert.match(markdown, /\/posts\/p4\)/)
   assert.doesNotMatch(markdown, /\/posts\/p5\)/)

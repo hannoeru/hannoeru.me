@@ -78,7 +78,7 @@ test('Markdown matches the generated twin files and expands the component-backed
     assert.equal(await checkRepresentation(await request(path, { accept: markdownAccept }), 'markdown', path), await readFile(file, 'utf8'), path)
   }
   const home = await (await request('/', { accept: markdownAccept })).text()
-  assert.match(home, /# Han（ハン）\n\nSoftware Engineer\n\nHi, I'm Han/)
+  assert.match(home, /^# Han is building developer tools in Tokyo\.\n\nSoftware Engineer · Tokyo, Japan\n\n- \[Read posts\]\(https:\/\/hannoeru\.me\/posts\)\n- \[Bookmarks\]\(https:\/\/hannoeru\.me\/bookmarks\)\n- \[RSS\]\(https:\/\/hannoeru\.me\/feed\.xml\)\n\nOpen source:\n\n- \[vite-plugin-pages\]\(https:\/\/github\.com\/hannoeru\/vite-plugin-pages\)\n- \[UnoCSS\]\(https:\/\/unocss\.dev\/\)\n- \[More\]\(https:\/\/github\.com\/hannoeru\)\n\nHi, I'm Han/m)
   assert.match(home, /## Recent posts\n\n- 2026-06-03\. \[Control an LG webOS TV/)
   const archive = await (await request('/posts', { accept: markdownAccept })).text()
   assert.equal(archive.match(/^- \d{4}-\d{2}-\d{2}\. \[/gm)?.length, 35)
