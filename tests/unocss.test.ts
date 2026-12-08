@@ -181,3 +181,12 @@ test('every shortcut is used by the app or by another shortcut', async () => {
   for (const name of Object.keys(shortcuts))
     assert.ok(matched.has(name) || new RegExp(`(?:^|[\\s:])${name}(?:$|\\s)`).test(inShortcuts), `Unused shortcut ${name}`)
 })
+
+test('plain CSS properties appear only where UnoCSS has no utility', async () => {
+  const allowed = new Set(['scrollbar-color', 'text-decoration-skip-ink', 'font'])
+  const sources = [await readFile('uno.config.ts', 'utf8')]
+  for await (const path of glob('app/**/*.vue'))
+    sources.push(await readFile(path, 'utf8'))
+  const used = new Set(sources.join('\n').matchAll(/\[([a-z-]+):[^\]\s]+\]/g).map(match => match[1]))
+  assert.deepEqual([...used].filter(property => !allowed.has(property)), [])
+})

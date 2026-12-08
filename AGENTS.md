@@ -23,6 +23,7 @@ For error codes, read `node_modules/@nuxt/docs/errors/`.
 ## Rules
 
 - Preserve the app's auto-imports, route conventions, TypeScript settings, and experimental flags.
+- Style with UnoCSS utilities and the shortcuts in `uno.config.ts`. Use an arbitrary `[property:value]` class only when no utility exists, and add the property to the allowlist in `tests/unocss.test.ts`.
 - pnpm links skills as `pnpm-*` in `.agents/skills/`. Do not edit those links.
 
 ## Boundaries
