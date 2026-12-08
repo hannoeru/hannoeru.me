@@ -66,7 +66,7 @@ export default defineConfig({
     'page-title-row': 'flex items-end flex-wrap gap-x-8 gap-y-4 mb-20 max-sm:mb-14',
     'page-title': 'display-text text-[clamp(2.75rem,6vw,4.5rem)] leading-[1.1]',
     'article-title': 'display-text text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.1] mt-3',
-    'hero-title': 'display-text text-[clamp(3rem,9vw,6.5rem)] leading-[1.15] mb-12 max-sm:mb-8',
+    'hero-title': 'display-text text-[clamp(3rem,9vw,6.5rem)] leading-[1.15]',
     'hero-link': 'underline decoration-[.045em] underline-offset-[.12em] [text-decoration-skip-ink:none] decoration-muted-light dark:decoration-muted-dark transition-colors duration-150 hover:decoration-heading-light dark:hover:decoration-heading-dark',
     'hero-bio': 'reading-column mb-16 max-sm:mb-12',
     'hero-status': 'small-label heading-color mb-4',
