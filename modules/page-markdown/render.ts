@@ -37,7 +37,7 @@ export function renderAboutMe(siteUrl: string): string {
   return [
     '# Han is building developer tools in Tokyo.',
     'Software Engineer · Tokyo, Japan',
-    `- [Read posts](${site('/posts')})\n- [RSS](${site('/feed.xml')})`,
+    `- [Read posts](${site('/posts')})`,
     'Open source:',
     '- [vite-plugin-pages](https://github.com/hannoeru/vite-plugin-pages)\n- [UnoCSS](https://unocss.dev/)\n- [More](https://github.com/hannoeru)',
   ].join('\n\n')
