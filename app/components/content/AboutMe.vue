@@ -14,7 +14,6 @@
     <div class="hero-links">
       <ul class="hero-link-list">
         <li><NuxtLink to="/posts">Read posts</NuxtLink></li>
-        <li><NuxtLink to="/bookmarks">Bookmarks</NuxtLink></li>
         <li><a href="/feed.xml">RSS</a></li>
       </ul>
       <div>

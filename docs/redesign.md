@@ -78,7 +78,7 @@ The font stylesheet does not block rendering. A `preload` link loads the Google 
 
 1. The heading "Han is building developer tools in Tokyo." "developer tools" links to Han's GitHub profile. The heading size is `clamp(3rem, 9vw, 6.5rem)`. The link underline is `.045em` thick, in the muted color, and becomes the heading color on hover.
 2. The status line "Software Engineer · Tokyo, Japan".
-3. A two-column link grid. The left column has Read posts, Bookmarks, and RSS. The right column has the label "Open source", then vite-plugin-pages, UnoCSS, and a muted More link. Under 560px, the grid has one column.
+3. A two-column link grid. The left column has Read posts and RSS. The right column has the label "Open source", then vite-plugin-pages, UnoCSS, and a muted More link. Under 560px, the grid has one column.
 
 The biography from `content/index.md` comes after the hero.
 

@@ -2,9 +2,9 @@
 
 ## Behavior
 
-A request for a page URL (`/`, `/posts`, `/posts/<slug>`, `/bookmarks`) gets Markdown when its `Accept` header prefers `text/markdown`. All other requests get the same static HTML as before. Both representations send `Vary: Accept`.
+A request for a page URL (`/`, `/posts`, `/posts/<slug>`) gets Markdown when its `Accept` header prefers `text/markdown`. All other requests get the same static HTML as before. Both representations send `Vary: Accept`.
 
-- Each page also has a direct Markdown URL: `/index.md`, `/posts.md`, `/posts/<slug>.md`, and `/bookmarks.md`. The HTML links to it with `<link rel="alternate" type="text/markdown">`.
+- Each page also has a direct Markdown URL: `/index.md`, `/posts.md`, and `/posts/<slug>.md`. The HTML links to it with `<link rel="alternate" type="text/markdown">`.
 - `/llms.txt` and `/llms-full.txt` list and contain the same Markdown.
 - Redirects, missing pages, feeds, images, payloads, and other assets do not negotiate.
 - Markdown for `/posts` lists every post. It does not apply the `?tags=` filter, because the static build cannot render one file for every tag combination.
