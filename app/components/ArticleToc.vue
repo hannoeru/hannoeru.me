@@ -24,8 +24,8 @@ watchThrottled(y, updateActive, { throttle: 100, trailing: true })
 </script>
 
 <template>
-  <details class="xl:hidden mb-10 border line-color rounded-lg text-[.875rem] [&[open]>summary]:border-b">
-    <summary class="flex items-center gap-2 py-3 px-4 cursor-pointer select-none heading-color line-color list-none [&::-webkit-details-marker]:hidden">
+  <details class="xl:hidden mb-12 border line-color text-[.875rem] [&[open]>summary]:border-b">
+    <summary class="flex items-center gap-2 py-3 px-4 cursor-pointer select-none small-label heading-color line-color list-none [&::-webkit-details-marker]:hidden">
       <span aria-hidden="true" class="i-carbon:list size-4 muted" />
       On this page
       <span aria-hidden="true" class="i-carbon:chevron-down size-4 ml-auto muted transition-transform duration-150 [details[open]_&]:rotate-180" />
@@ -36,11 +36,11 @@ watchThrottled(y, updateActive, { throttle: 100, trailing: true })
   </details>
   <aside class="hidden xl:block absolute top-0 bottom-0 left-[calc(100%+3rem)] w-56">
     <nav aria-label="On this page" class="sticky top-8 max-h-[calc(100dvh-4rem)] overflow-y-auto text-[.8125rem] leading-[1.5]">
-      <p class="mb-3 font-mono text-[.75rem] muted">
+      <p class="mb-3 small-label muted">
         On this page
       </p>
       <ArticleTocList :links="links" :active-id="activeId" />
-      <a href="#main-content" class="inline-flex items-center gap-1 mt-4 font-mono text-[.75rem] muted hover:accent">
+      <a href="#main-content" class="inline-flex items-center gap-1 mt-4 small-label muted underline-link">
         <span aria-hidden="true" class="i-carbon:arrow-up size-3" />
         Back to top
       </a>

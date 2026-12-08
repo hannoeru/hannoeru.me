@@ -10,7 +10,7 @@ defineProps<{
     <slot />
     <a
       :href="`#${id}`"
-      class="inline-block ml-2 px-1 font-mono font-400 muted opacity-0 transition-opacity duration-150 group-hover:opacity-100 focus-visible:opacity-100 hover:accent [@media(hover:none)]:opacity-50"
+      class="inline-block ml-2 px-1 font-mono font-400 muted opacity-0 transition-opacity duration-150 group-hover:opacity-100 focus-visible:opacity-100 hover:heading-color [@media(hover:none)]:opacity-50"
     >
       <span aria-hidden="true">#</span>
       <span class="sr-only">Link to this section</span>

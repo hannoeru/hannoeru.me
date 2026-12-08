@@ -1,5 +1,5 @@
 <template>
-  <h1 :id="id" class="heading-color text-4xl font-extrabold mb-1em next:mt-0">
+  <h1 :id="id" class="display-text text-[2.25rem] leading-[1.2] mb-1em next:mt-0">
     <a v-if="generate" :href="`#${id}`">
       <slot />
     </a>

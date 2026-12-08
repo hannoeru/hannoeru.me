@@ -47,12 +47,20 @@ if (!page.value) {
 </script>
 
 <template>
-  <article v-if="page" :lang="page.lang" class="page-content relative">
-    <header v-if="page.title" class="page-heading">
-      <time v-if="page.date" class="page-date" :datetime="new Date(page.date).toISOString()">
+  <article
+    v-if="page"
+    :lang="page.lang"
+    class="page-content relative"
+    :class="isHome ? 'home-content' : 'reading-column'"
+  >
+    <header v-if="page.title" :class="isPost && 'page-heading'">
+      <time v-if="page.date" class="post-time" :datetime="new Date(page.date).toISOString()">
         {{ formatDate(page.date) }}
       </time>
-      <div class="page-title-row">
+      <h1 v-if="isPost" class="article-title">
+        {{ page.title }}
+      </h1>
+      <div v-else class="page-title-row">
         <h1 class="page-title">
           {{ page.title }}
         </h1>
@@ -66,14 +74,14 @@ if (!page.value) {
         :src="page.image"
         :alt="page.title"
         :img-attrs="{
-          class: 'overflow-hidden rounded-lg md:rounded-xl w-full',
+          class: 'w-full',
         }"
       />
     </div>
     <ContentRenderer :value="page" />
-    <footer v-if="isPost || page.tags" class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 mt-12 pt-6 border-t line-color">
-      <div v-if="page.tags" class="flex flex-wrap items-center gap-2">
-        <span class="font-mono opacity-50">Tags:</span>
+    <footer v-if="isPost || page.tags" class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 mt-16 pt-6 border-t line-color">
+      <div v-if="page.tags" class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <span class="small-label muted">Tags</span>
         <TagLabel
           v-for="tag in page.tags"
           :key="tag"

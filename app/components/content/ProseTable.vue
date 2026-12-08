@@ -1,5 +1,5 @@
 <template>
-  <table class="w-full my-2em text-left table-auto font-0.875em">
+  <table class="prose-table">
     <slot />
   </table>
 </template>

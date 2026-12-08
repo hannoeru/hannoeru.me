@@ -16,7 +16,7 @@ const { data: posts } = await useAsyncData(props.limit ? `posts-${props.limit}` 
   const query = queryCollection('content')
     .where('type', '=', 'post')
     .order('date', 'DESC')
-    .select('path', 'title', 'description', 'image', 'date', 'tags', 'lang')
+    .select('path', 'title', 'description', 'date', 'tags', 'lang')
   return props.limit ? query.limit(props.limit).all() : query.all()
 })
 
@@ -67,8 +67,7 @@ const status = computed(() => {
       class="post-year"
     >
       <h2 :id="`posts-${group.year}`" class="section-heading section-label">
-        <span>{{ group.year }}</span>
-        <span class="muted">{{ countLabel(group.entries.length) }}</span>
+        {{ group.year }} · {{ countLabel(group.entries.length) }}
       </h2>
       <ul class="post-list">
         <li v-for="post in group.entries" :key="post.path">

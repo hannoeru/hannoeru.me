@@ -115,11 +115,6 @@ async function selectPost(path: string) {
 
 <template>
   <header class="site-header">
-    <a
-      href="/"
-      class="wordmark"
-      aria-label="Han, home"
-    >h<span class="accent">.</span></a>
     <nav aria-label="Main navigation" class="site-nav">
       <template v-for="command in navigationCommands" :key="command.key">
         <NuxtLink
