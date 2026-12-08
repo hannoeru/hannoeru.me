@@ -109,7 +109,7 @@ The avatar is not on the page. `public/avatar.png` stays because the SEO image t
 
 ### Footer
 
-The footer has GitHub, X, and RSS as underlined small labels. Pages other than home also have a lowercase `cd ..` link. The license line is below them in muted `.75rem` text.
+The footer has GitHub, X, and RSS as underlined small labels on one line. Pages other than home also have a lowercase `cd ..` link on its own line above them. The license line is below them in muted `.75rem` text.
 
 ## Verification
 
