@@ -48,6 +48,7 @@ test('archive link metadata cannot break labels or destinations', () => {
 test('real posts are read from content with Nuxt Content paths, newest first', async () => {
   const real = await readPosts(new URL('../content/posts/', import.meta.url).pathname)
   assert.equal(real.length, 35)
+  assert.equal(real.filter(post => post.archived).length, 20)
   assert.ok(real.some(post => post.path === '/posts/vue-js-veevalidate-3-chinese-language'))
   assert.ok(real.every(post => post.title && post.date))
   const dates = real.map(post => post.date ?? '')

@@ -81,7 +81,7 @@ test('Markdown matches the generated twin files and expands the component-backed
   assert.match(home, /^# Han is building developer tools in Tokyo\.\n\nSoftware Engineer · Tokyo, Japan\n\n- \[Read posts\]\(https:\/\/hannoeru\.me\/posts\)\n- \[Talks\]\(https:\/\/hannoeru\.me\/talks\)\n\nOpen source:\n\n- \[vite-plugin-pages\]\(https:\/\/github\.com\/hannoeru\/vite-plugin-pages\)\n- \[UnoCSS\]\(https:\/\/unocss\.dev\/\)\n- \[More\]\(https:\/\/github\.com\/hannoeru\)\n\nHi, I'm Han/m)
   assert.doesNotMatch(home, /Recent posts/)
   const archive = await (await request('/posts', { accept: markdownAccept })).text()
-  assert.equal(archive.match(/^- \d{4}-\d{2}-\d{2}\. \[/gm)?.length, 35)
+  assert.equal(archive.match(/^- \d{4}-\d{2}-\d{2}\. \[/gm)?.length, 15)
   const talks = await (await request('/talks', { accept: markdownAccept })).text()
   assert.deepEqual(talks.match(/^## .+$/gm)?.slice(0, 3), ['## 2026', '## 2025', '## 2024'])
   assert.deepEqual(talks.match(/^### .+$/gm), ['### Why Your Agent Writes Trash', '### Bringing OpenTelemetry to Nuxt 3', '### Trunk-based Development with AWS CDK', '### Journey to becoming an Open Source Contributor'])
