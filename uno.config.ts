@@ -85,6 +85,7 @@ export default defineConfig({
     'post-description': 'mt-3 reading-column',
     'read-more': 'mt-2 small-label muted underline-link',
     'site-footer': 'pt-32 pb-12 max-sm:pt-24',
+    'sns-link': 'inline-flex items-center gap-1.5',
     'footer-links': 'flex flex-wrap gap-x-6 gap-y-2 mb-3 small-label [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-[.25em] [&_a:hover]:heading-color max-sm:[&_a]:inline-flex max-sm:[&_a]:items-center max-sm:[&_a]:min-h-10',
     'footer-license': 'text-[.75rem] muted [&_a]:underline [&_a]:underline-offset-[.25em] [&_a:hover]:heading-color',
     'tag-label': 'inline-flex items-center small-label muted underline decoration-1 underline-offset-[.25em] transition-colors duration-150 hover:heading-color',
