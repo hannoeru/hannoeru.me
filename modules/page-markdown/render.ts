@@ -32,10 +32,11 @@ export function renderPostArchive(posts: ListedPost[], siteUrl: string): string 
   return [...groups].map(([year, entries]) => `## ${year}\n\n${entries.join('\n')}`).join('\n\n')
 }
 
-export function renderAboutMe(siteUrl: string): string {
+export function renderAboutMe(siteUrl: string, bio: string): string {
   const site = (path: string) => new URL(path, siteUrl).href
   return [
     '# Han is building developer tools in Tokyo.',
+    ...bio.trim() ? [bio.trim()] : [],
     'Software Engineer · Tokyo, Japan',
     `- [Read posts](${site('/posts')})\n- [Talks](${site('/talks')})`,
     'Open source:',
@@ -45,7 +46,7 @@ export function renderAboutMe(siteUrl: string): string {
 
 export function expandPageComponents(markdown: string, posts: ListedPost[], siteUrl: string): string {
   return markdown
-    .replace(/<about-me>\s*<\/about-me>/, () => renderAboutMe(siteUrl))
+    .replace(/<about-me>([\s\S]*?)<\/about-me>/, (_, bio: string) => renderAboutMe(siteUrl, bio))
     .replace(/<list-posts>\s*<\/list-posts>/, () => renderPostArchive(posts, siteUrl))
 }
 
