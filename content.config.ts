@@ -16,6 +16,7 @@ export default defineContentConfig({
         image: z.string().optional(),
         categories: z.array(z.string()).optional(),
         tags: z.array(z.string()).optional(),
+        archived: z.boolean().default(false),
         sitemap: defineSitemapSchema(),
       }),
     }),

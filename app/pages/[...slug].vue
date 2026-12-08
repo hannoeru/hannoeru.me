@@ -57,6 +57,7 @@ if (!page.value) {
       <time v-if="page.date" class="post-time" :datetime="new Date(page.date).toISOString()">
         {{ formatDate(page.date) }}
       </time>
+      <span v-if="page.archived" class="post-time uppercase ml-4">Archived</span>
       <h1 v-if="isPost" class="article-title">
         {{ page.title }}
       </h1>

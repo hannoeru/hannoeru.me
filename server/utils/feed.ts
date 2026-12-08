@@ -9,6 +9,7 @@ export const createFeed = async (event: H3Event) => {
 
   const posts = await queryCollection(event, 'content')
     .where('type', '=', 'post')
+    .where('archived', '=', false)
     .order('date', 'DESC')
     .all()
 

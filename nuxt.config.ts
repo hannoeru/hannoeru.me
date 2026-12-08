@@ -1,6 +1,7 @@
 import type { NuxtConfig } from 'nuxt/schema'
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { readPosts } from './modules/page-markdown/render'
 import { legacyRedirects } from './shared/legacy-redirects'
 
 // Do not emit static HTML for old URLs: Cloudflare assets can otherwise
@@ -129,6 +130,14 @@ export default defineNuxtConfig({
   },
 
   vite: { devtools: { mcp: true } },
+
+  hooks: {
+    // Archived posts have no inbound links, so the crawler never finds them.
+    async 'prerender:routes'({ routes }) {
+      for (const post of await readPosts(join(import.meta.dirname, 'content/posts')))
+        routes.add(post.path)
+    },
+  },
 
   // https://eslint.nuxt.com
   eslint: {

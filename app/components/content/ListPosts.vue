@@ -13,8 +13,7 @@ const selectedTags = computed(() => {
 })
 
 const { data: posts } = await useAsyncData(props.limit ? `posts-${props.limit}` : 'posts', () => {
-  const query = queryCollection('content')
-    .where('type', '=', 'post')
+  const query = queryListedPosts()
     .order('date', 'DESC')
     .select('path', 'title', 'description', 'date', 'tags', 'lang')
   return props.limit ? query.limit(props.limit).all() : query.all()

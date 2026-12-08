@@ -7,6 +7,7 @@ export interface ListedPost {
   title?: string
   date?: string
   description?: string
+  archived?: boolean
 }
 
 function escapeLabel(value: string): string {
@@ -46,7 +47,7 @@ export function renderAboutMe(siteUrl: string): string {
 export function expandPageComponents(markdown: string, posts: ListedPost[], siteUrl: string): string {
   return markdown
     .replace(/<about-me>\s*<\/about-me>/, () => renderAboutMe(siteUrl))
-    .replace(/<list-posts>\s*<\/list-posts>/, () => renderPostArchive(posts, siteUrl))
+    .replace(/<list-posts>\s*<\/list-posts>/, () => renderPostArchive(posts.filter(post => !post.archived), siteUrl))
 }
 
 export async function readPosts(directory: string): Promise<ListedPost[]> {
@@ -55,6 +56,7 @@ export async function readPosts(directory: string): Promise<ListedPost[]> {
     const { data } = parseFrontMatter(await readFile(join(directory, name), 'utf8'))
     return {
       type: data.type,
+      archived: data.archived === true,
       path: `/posts/${name.replace(/^\d+\./, '').replace(/\.md$/, '')}`,
       title: typeof data.title === 'string' ? data.title : undefined,
       date: data.date ? new Date(data.date).toISOString() : undefined,

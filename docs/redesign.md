@@ -98,6 +98,11 @@ The avatar is not on the page. `public/avatar.png` stays because the SEO image t
 - `content/talks.md` is plain Markdown with no component. Talks are grouped by year, newest first. Each year is an `##` heading. Each talk is an `###` heading, then a line with the date, the event, and the language, then a description.
 - The page title uses the same display style as the post list.
 
+### Archived posts
+
+- A post with `archived: true` in its front matter is not in the post list, the command palette search, the older and newer links, the feeds, or the Markdown post list.
+- Its page still exists at the same URL, with an ARCHIVED label next to the date. The `prerender:routes` hook in `nuxt.config.ts` adds every post, because the crawler cannot find a page that has no inbound links.
+
 ### Article
 
 - The date is above the title. The title size is `clamp(2.25rem, 5vw, 3.5rem)`.
@@ -130,7 +135,7 @@ The pages were checked in a local dev server with Chromium at 1440px and 390px w
 
 - Geist and Geist Mono load. They stay loaded after a client-side navigation, and the page has one font stylesheet link.
 - No page has horizontal overflow at either width.
-- The post list has 35 rows, no images, and no nested links. The Chinese post rows have a letter spacing of `normal`.
+- The post list has 15 rows, no images, and no nested links. The Chinese post rows have a letter spacing of `normal`.
 - The search button opens the command palette with focus in its input. A search for "cloudflared" finds one post.
 - The OPNsense tag on the article filters the post list to one post.
 - The theme button and the palette's Toggle theme command change the theme, and the theme stays the same after a navigation.

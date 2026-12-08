@@ -3,8 +3,7 @@ const props = defineProps<{
   path: string
 }>()
 
-const { data: posts } = await useAsyncData('post-surround', () => queryCollection('content')
-  .where('type', '=', 'post')
+const { data: posts } = await useAsyncData('post-surround', () => queryListedPosts()
   .order('date', 'DESC')
   .select('path', 'title')
   .all())
