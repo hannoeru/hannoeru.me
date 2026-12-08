@@ -118,6 +118,8 @@ test('links use underlines and gray levels instead of a color accent', () => {
 test('generated code descendants retain lines, highlights, and scroll geometry without token overrides', () => {
   assert.match(rule('.code-body>code'), /width:max-content;min-width:100%;display:block;font:inherit/)
   assert.match(rule('.code-body .line'), /min-height:1\.8em;display:block/)
+  assert.match(css, /\.code-body>code\{[^}]*padding-inline:calc\(var\(--spacing\) \* 5\)/, 'unhighlighted code has no .line spans, so the padding belongs to <code>')
+  assert.match(css, /\.code-body \.line\{margin-inline:calc\(var\(--spacing\) \* -5\);padding-inline:calc\(var\(--spacing\) \* 5\)/)
   assert.match(rule('.code-body .line.highlight'), /var\(--colors-highlight-light\)/)
   assert.match(rule('.dark .code-body .line.highlight'), /inset 2px 0.*rgb\(242 242 242/)
   assert.doesNotMatch(css, /--shiki-|\.code-body span\[style\]/)
@@ -146,7 +148,8 @@ test('generated media rules preserve the 560px boundary and compact controls', (
   const mobile = css.slice(mobileStart, css.indexOf('}\n}', mobileStart))
   assert.match(mobile, /\.hero-links\{[^}]*grid-template-columns:repeat\(1,minmax\(0,1fr\)\)/)
   assert.match(mobile, /\.code-copy\{[^}]*min-height:calc\(var\(--spacing\) \* 11\)/)
-  assert.match(mobile, /\.code-body \.line\{padding-inline:calc\(var\(--spacing\) \* 4\)/)
+  assert.match(mobile, /\.code-body>code\{padding-inline:calc\(var\(--spacing\) \* 4\)/)
+  assert.match(mobile, /\.code-body \.line\{margin-inline:calc\(var\(--spacing\) \* -4\);padding-inline:calc\(var\(--spacing\) \* 4\)/)
   assert.match(mobile, /\.site-shell\{width:calc\(100% - 2\.5rem\)/)
 })
 
