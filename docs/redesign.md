@@ -95,7 +95,7 @@ The avatar is not on the page. `public/avatar.png` stays because the SEO image t
 
 ### Talks
 
-- `content/talks.md` is plain Markdown with no component. Talks are grouped by year, newest first. Each year is an `##` heading. Each talk is an `###` heading, then a line with the date, the event, and the language, then a description.
+- `content/talks.md` is plain Markdown with no component. Talks are grouped by year, newest first. Each year is an `##` heading. Each talk is an `###` heading, then a line with the date, the event, the language, and a Slides link to talks.hannoeru.me, then a description.
 - The page title uses the same display style as the post list.
 
 ### Article

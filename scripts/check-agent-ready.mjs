@@ -84,6 +84,7 @@ test('Markdown matches the generated twin files and expands the component-backed
   assert.equal(archive.match(/^- \d{4}-\d{2}-\d{2}\. \[/gm)?.length, 35)
   const talks = await (await request('/talks', { accept: markdownAccept })).text()
   assert.deepEqual(talks.match(/^## .+$/gm)?.slice(0, 3), ['## 2026', '## 2025', '## 2024'])
+  assert.equal(talks.match(/\[Slides\]\(https:\/\/talks\.hannoeru\.me\/\d{4}\/[\w-]+\/\)/g)?.length, 4)
   assert.deepEqual(talks.match(/^### .+$/gm), ['### Why Your Agent Writes Trash', '### Bringing OpenTelemetry to Nuxt 3', '### Trunk-based Development with AWS CDK', '### Journey to becoming an Open Source Contributor'])
   const chinese = await (await request(chinesePath, { accept: markdownAccept })).text()
   assert.match(chinese, /```js \[main.js\]/)
