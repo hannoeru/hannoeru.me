@@ -79,7 +79,7 @@ The font stylesheet does not block rendering. A `preload` link loads the Google 
 2. The status line "Software Engineer · Tokyo, Japan".
 3. A two-column link grid. The left column has Read posts, Bookmarks, and RSS. The right column has the label "Open source", then vite-plugin-pages, UnoCSS, and a muted More link. Under 560px, the grid has one column.
 
-The biography from `content/index.md` comes after the hero. Recent posts come last.
+The biography from `content/index.md` comes after the hero.
 
 The avatar is not on the page. `public/avatar.png` stays because the SEO image tags use it.
 

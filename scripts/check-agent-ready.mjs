@@ -79,13 +79,13 @@ test('Markdown matches the generated twin files and expands the component-backed
   }
   const home = await (await request('/', { accept: markdownAccept })).text()
   assert.match(home, /^# Han is building developer tools in Tokyo\.\n\nSoftware Engineer · Tokyo, Japan\n\n- \[Read posts\]\(https:\/\/hannoeru\.me\/posts\)\n- \[Bookmarks\]\(https:\/\/hannoeru\.me\/bookmarks\)\n- \[RSS\]\(https:\/\/hannoeru\.me\/feed\.xml\)\n\nOpen source:\n\n- \[vite-plugin-pages\]\(https:\/\/github\.com\/hannoeru\/vite-plugin-pages\)\n- \[UnoCSS\]\(https:\/\/unocss\.dev\/\)\n- \[More\]\(https:\/\/github\.com\/hannoeru\)\n\nHi, I'm Han/m)
-  assert.match(home, /## Recent posts\n\n- 2026-06-03\. \[Control an LG webOS TV/)
+  assert.doesNotMatch(home, /Recent posts/)
   const archive = await (await request('/posts', { accept: markdownAccept })).text()
   assert.equal(archive.match(/^- \d{4}-\d{2}-\d{2}\. \[/gm)?.length, 35)
   const chinese = await (await request(chinesePath, { accept: markdownAccept })).text()
   assert.match(chinese, /```js \[main.js\]/)
   for (const text of [home, archive])
-    assert.doesNotMatch(text, /<about-me>|<recent-posts>|<list-posts>/)
+    assert.doesNotMatch(text, /<about-me>|<list-posts>/)
 })
 
 test('HTML validators do not produce a Markdown 304', async () => {

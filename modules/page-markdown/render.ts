@@ -9,8 +9,6 @@ export interface ListedPost {
   description?: string
 }
 
-const recentPostCount = 5
-
 function escapeLabel(value: string): string {
   return value.replace(/([\\`*_[\]<>])/g, '\\$1').replace(/\r?\n/g, ' ')
 }
@@ -34,11 +32,6 @@ export function renderPostArchive(posts: ListedPost[], siteUrl: string): string 
   return [...groups].map(([year, entries]) => `## ${year}\n\n${entries.join('\n')}`).join('\n\n')
 }
 
-export function renderRecentPosts(posts: ListedPost[], siteUrl: string): string {
-  const lines = posts.slice(0, recentPostCount).map(post => postLine(post, siteUrl))
-  return `## Recent posts\n\n${lines.join('\n')}\n\n[All posts](${new URL('/posts', siteUrl).href})`
-}
-
 export function renderAboutMe(siteUrl: string): string {
   const site = (path: string) => new URL(path, siteUrl).href
   return [
@@ -53,7 +46,6 @@ export function renderAboutMe(siteUrl: string): string {
 export function expandPageComponents(markdown: string, posts: ListedPost[], siteUrl: string): string {
   return markdown
     .replace(/<about-me>\s*<\/about-me>/, () => renderAboutMe(siteUrl))
-    .replace(/<recent-posts>\s*<\/recent-posts>/, () => renderRecentPosts(posts, siteUrl))
     .replace(/<list-posts>\s*<\/list-posts>/, () => renderPostArchive(posts, siteUrl))
 }
 

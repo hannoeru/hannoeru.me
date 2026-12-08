@@ -14,7 +14,7 @@ A request for a page URL (`/`, `/posts`, `/posts/<slug>`, `/bookmarks`) gets Mar
 | Part | Owner | Role |
 | --- | --- | --- |
 | `.md` files, alternate links, `llms.txt` | `nuxt-ai-ready`, included in `@nuxtjs/seo` | Writes a Markdown twin for each prerendered page from the Nuxt Content body. |
-| `modules/page-markdown/` | This repository | Replaces the empty `<about-me>`, `<recent-posts>`, and `<list-posts>` tags in the home and archive Markdown. |
+| `modules/page-markdown/` | This repository | Replaces the empty `<about-me>` and `<list-posts>` tags in the home and archive Markdown. |
 | `worker/` | This repository | Chooses HTML or Markdown from `Accept` and serves the matching static file. |
 | `wrangler.jsonc` | This repository | Runs the Worker first only on page routes (`run_worker_first`). Other requests go straight to the assets. |
 

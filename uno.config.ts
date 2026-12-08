@@ -77,7 +77,6 @@ export default defineConfig({
     'section-heading': 'flex items-baseline justify-between gap-4 mb-10',
     'section-label': 'small-label muted',
     'section-link': 'small-label muted underline-link',
-    'recent-posts': 'mt-28',
     'tag-filter': 'inline-flex flex-wrap items-center gap-x-4 gap-y-2 small-label pb-2',
     'post-list': 'flex flex-col gap-14 list-none m-0 p-0',
     'post-row': 'flex flex-col items-start',

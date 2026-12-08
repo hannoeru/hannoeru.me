@@ -115,7 +115,7 @@ async function selectPost(path: string) {
 
 <template>
   <header class="site-header">
-    <nav aria-label="Main navigation" class="site-nav">
+    <nav v-if="route.path !== '/'" aria-label="Main navigation" class="site-nav">
       <template v-for="command in navigationCommands" :key="command.key">
         <NuxtLink
           v-if="command.action.kind === 'navigate'"
