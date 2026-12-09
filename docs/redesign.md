@@ -135,7 +135,7 @@ The pages were checked in a local dev server with Chromium at 1440px and 390px w
 
 - Geist and Geist Mono load. They stay loaded after a client-side navigation, and the page has one font stylesheet link.
 - No page has horizontal overflow at either width.
-- The post list has 15 rows, no images, and no nested links. The Chinese post rows have a letter spacing of `normal`.
+- The post list has 14 rows, no images, and no nested links. The Chinese post rows have a letter spacing of `normal`.
 - The search button opens the command palette with focus in its input. A search for "cloudflared" finds one post.
 - The OPNsense tag on the article filters the post list to one post.
 - The theme button and the palette's Toggle theme command change the theme, and the theme stays the same after a navigation.
