@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict'
+import { mkdtemp, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { test } from 'node:test'
 import type { ListedPost } from '../modules/page-markdown/render.ts'
 import { expandPageComponents, readPosts, renderPostArchive } from '../modules/page-markdown/render.ts'
@@ -45,8 +48,20 @@ test('archive link metadata cannot break labels or destinations', () => {
 test('real posts are read from content with Nuxt Content paths, newest first', async () => {
   const real = await readPosts(new URL('../content/posts/', import.meta.url).pathname)
   assert.equal(real.length, 35)
+  assert.equal(real.filter(post => post.archived).length, 21)
   assert.ok(real.some(post => post.path === '/posts/vue-js-veevalidate-3-chinese-language'))
   assert.ok(real.every(post => post.title && post.date))
   const dates = real.map(post => post.date ?? '')
   assert.deepEqual(dates, [...dates].sort().reverse())
+})
+
+test('archived posts are read with their flag and stay out of the Markdown post list', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'posts-'))
+  await writeFile(join(directory, '1.kept.md'), '---\ntype: post\ntitle: Kept\ndate: 2024-01-01\n---\n')
+  await writeFile(join(directory, '2.old.md'), '---\ntype: post\ntitle: Old\ndate: 2020-01-01\narchived: true\n---\n')
+  const read = await readPosts(directory)
+  assert.deepEqual(read.map(post => [post.path, post.archived]), [['/posts/kept', false], ['/posts/old', true]])
+  const markdown = expandPageComponents('<list-posts></list-posts>', read, siteUrl)
+  assert.match(markdown, /\/posts\/kept\)/)
+  assert.doesNotMatch(markdown, /\/posts\/old\)/)
 })

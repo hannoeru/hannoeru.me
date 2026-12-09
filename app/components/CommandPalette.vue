@@ -17,8 +17,7 @@ function selectPost(event: MouseEvent, path: string) {
   }
 }
 
-const { data: posts, status, error, refresh } = useAsyncData('search-posts', () => queryCollection('content')
-  .where('type', '=', 'post')
+const { data: posts, status, error, refresh } = useAsyncData('search-posts', () => queryListedPosts()
   .order('date', 'DESC')
   .select('path', 'title', 'description', 'tags', 'date')
   .all(), { server: false })
