@@ -23,19 +23,19 @@ const neighbors = computed(() => {
 </script>
 
 <template>
-  <nav v-if="neighbors.length" aria-label="More posts" class="grid gap-3 mt-10 sm:grid-cols-2">
+  <nav v-if="neighbors.length" aria-label="More posts" class="grid gap-8 mt-16 sm:grid-cols-2">
     <NuxtLink
       v-for="{ rel, label, post } in neighbors"
       :key="rel"
       :to="post.path"
       :rel="rel"
-      class="group flex flex-col gap-1 py-3 px-4 border line-color rounded-lg leading-[1.5] hover:interactive-surface"
-      :class="rel === 'next' && 'sm:col-start-2 sm:text-right'"
+      class="flex flex-col gap-1 leading-[1.5]"
+      :class="rel === 'next' && 'sm:col-start-2 sm:items-end sm:text-right'"
     >
-      <span class="font-mono text-[.75rem] muted">
+      <span class="small-label muted">
         <span v-if="rel === 'prev'" aria-hidden="true">← </span>{{ label }}<span v-if="rel === 'next'" aria-hidden="true"> →</span>
       </span>
-      <span class="heading-color text-[.9375rem] transition-colors duration-150 group-hover:text-accent-light dark:group-hover:text-accent-dark">{{ post.title }}</span>
+      <span class="font-sans text-[1.125rem] tracking-[-.03em] heading-color underline decoration-1 underline-offset-[.2em] decoration-muted-light dark:decoration-muted-dark transition-colors duration-150 hover:decoration-heading-light dark:hover:decoration-heading-dark">{{ post.title }}</span>
     </NuxtLink>
   </nav>
 </template>

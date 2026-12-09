@@ -9,8 +9,6 @@ export interface ListedPost {
   description?: string
 }
 
-const recentPostCount = 5
-
 function escapeLabel(value: string): string {
   return value.replace(/([\\`*_[\]<>])/g, '\\$1').replace(/\r?\n/g, ' ')
 }
@@ -34,15 +32,21 @@ export function renderPostArchive(posts: ListedPost[], siteUrl: string): string 
   return [...groups].map(([year, entries]) => `## ${year}\n\n${entries.join('\n')}`).join('\n\n')
 }
 
-export function renderRecentPosts(posts: ListedPost[], siteUrl: string): string {
-  const lines = posts.slice(0, recentPostCount).map(post => postLine(post, siteUrl))
-  return `## Recent posts\n\n${lines.join('\n')}\n\n[All posts](${new URL('/posts', siteUrl).href})`
+export function renderAboutMe(siteUrl: string, bio: string): string {
+  const site = (path: string) => new URL(path, siteUrl).href
+  return [
+    '# Han is building developer tools in Tokyo.',
+    ...bio.trim() ? [bio.trim()] : [],
+    'Software Engineer · Tokyo, Japan',
+    `- [Read posts](${site('/posts')})\n- [Talks](${site('/talks')})`,
+    'Open source:',
+    '- [vite-plugin-pages](https://github.com/hannoeru/vite-plugin-pages)\n- [UnoCSS](https://unocss.dev/)\n- [More](https://github.com/hannoeru)',
+  ].join('\n\n')
 }
 
 export function expandPageComponents(markdown: string, posts: ListedPost[], siteUrl: string): string {
   return markdown
-    .replace(/<about-me>\s*<\/about-me>/, '# Han（ハン）\n\nSoftware Engineer')
-    .replace(/<recent-posts>\s*<\/recent-posts>/, () => renderRecentPosts(posts, siteUrl))
+    .replace(/<about-me>([\s\S]*?)<\/about-me>/, (_, bio: string) => renderAboutMe(siteUrl, bio))
     .replace(/<list-posts>\s*<\/list-posts>/, () => renderPostArchive(posts, siteUrl))
 }
 

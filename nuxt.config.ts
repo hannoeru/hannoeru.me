@@ -12,6 +12,8 @@ const legacyRouteRules = Object.fromEntries(
   }]),
 ) satisfies NonNullable<NuxtConfig['nitro']>['routeRules']
 
+const googleFonts = 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
 
@@ -28,8 +30,8 @@ export default defineNuxtConfig({
         { name: 'description', content: 'Han\'s Portfolio' },
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:creator', content: '@hannoeru' },
-        { name: 'msapplication-TileColor', content: '#000' },
-        { name: 'theme-color', content: '#000' },
+        { name: 'msapplication-TileColor', content: '#111111' },
+        { name: 'theme-color', content: '#111111' },
       ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
@@ -41,12 +43,12 @@ export default defineNuxtConfig({
           rel: 'alternate', type: 'application/rss+xml', title: 'Han\'s Blog', href: '/feed.xml',
         },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        { rel: 'preload', as: 'style', href: 'https://fonts.googleapis.com/css2?family=Fira+Code&family=Inter:wght@200;400;600&display=swap' },
+        // Unhead resets the attributes of the links it manages, so the onload adds an unmanaged stylesheet instead of changing this link.
         {
-          href: 'https://fonts.googleapis.com/css2?family=Fira+Code&family=Inter:wght@200;400;600&display=swap',
-          rel: 'stylesheet',
-          media: 'print',
-          onload: 'this.media=\'all\'',
+          rel: 'preload',
+          as: 'style',
+          href: googleFonts,
+          onload: 'this.onload=null;document.head.append(Object.assign(document.createElement(\'link\'),{rel:\'stylesheet\',href:this.href}))',
         },
       ],
       // noscript: [
@@ -65,6 +67,8 @@ export default defineNuxtConfig({
     trailingSlash: false,
   },
   colorMode: {
+    preference: 'dark',
+    fallback: 'dark',
     classSuffix: '',
   },
   content: {
@@ -98,6 +102,7 @@ export default defineNuxtConfig({
   routeRules: {
     '/': { prerender: true },
     '/posts/**': { prerender: true },
+    '/talks': { prerender: true },
     '/feed.*': { prerender: true },
     ...legacyRouteRules,
   },

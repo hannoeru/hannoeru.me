@@ -1,5 +1,5 @@
 <template>
-  <strong class="font-semibold">
+  <strong class="font-500 heading-color">
     <slot />
   </strong>
 </template>

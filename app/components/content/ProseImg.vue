@@ -6,7 +6,7 @@
     :width="width"
     :height="height"
     :img-attrs="{
-      class: 'w-full h-full object-cover rounded-lg',
+      class: 'w-full h-full object-cover',
     }"
     loading="lazy"
   />

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import {
-  DialogClose,
   DialogContent,
   DialogDescription,
   DialogOverlay,
@@ -8,49 +7,31 @@ import {
   DialogRoot,
   DialogTitle,
 } from 'reka-ui'
-import type { SiteCommand, SiteDialog } from '~/utils/commands'
-import { matchesShortcut, siteCommands } from '~/utils/commands'
+import type { PaletteCommand } from '~/utils/commands'
+import { paletteCommands } from '~/utils/commands'
 
 const route = useRoute()
 const router = useRouter()
 const nuxtApp = useNuxtApp()
 const colorMode = useColorMode()
-const dialog = shallowRef<SiteDialog>('closed')
+const paletteOpen = shallowRef(false)
 const navigationError = shallowRef('')
-const shortcutsEnabled = useLocalStorage('han:character-shortcuts', true, { initOnMounted: true })
-const navigationCommands = siteCommands.filter(command => command.action.kind === 'navigate')
-const toolCommands = siteCommands.filter(command => command.action.kind !== 'navigate')
+const navigationCommands = paletteCommands.filter(command => command.action.kind === 'navigate')
 let returnFocus: HTMLElement | null = null
 
-function execute(command: SiteCommand) {
-  const action = command.action
-  switch (action.kind) {
-    case 'navigate':
-      void navigateTo(action.path)
-      break
-    case 'dialog':
-      returnFocus = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null
-      navigationError.value = ''
-      dialog.value = action.view
-      break
-    case 'theme':
-      colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
-      break
-    default: {
-      const exhaustive: never = action
-      return exhaustive
-    }
-  }
+function openPalette() {
+  returnFocus = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null
+  navigationError.value = ''
+  paletteOpen.value = true
 }
 
-function focusDialog(event: Event) {
+function toggleTheme() {
+  colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
+}
+
+function focusPalette(event: Event) {
   event.preventDefault()
-  nextTick(() => {
-    if (dialog.value === 'search')
-      document.getElementById('post-search')?.focus()
-    else
-      document.getElementById('site-dialog-close')?.focus()
-  })
+  nextTick(() => document.getElementById('palette-input')?.focus())
 }
 
 function restoreFocus(event: Event) {
@@ -61,29 +42,12 @@ function restoreFocus(event: Event) {
     document.getElementById('site-search-button')?.focus()
 }
 
-onKeyStroke((event) => {
-  if (!shortcutsEnabled.value || dialog.value !== 'closed')
-    return
-
-  const editable = event.composedPath().some(target => target instanceof HTMLElement
-    && (target.isContentEditable || target.closest('input, textarea, select, [role="textbox"], [role="searchbox"], [role="combobox"]')))
-  if (editable)
-    return
-
-  const command = siteCommands.find(command => matchesShortcut(event, command.key))
-  if (!command)
-    return
-
-  event.preventDefault()
-  execute(command)
-}, { dedupe: true })
-
 function closeForNavigation() {
   returnFocus = document.getElementById('main-content')
-  dialog.value = 'closed'
+  paletteOpen.value = false
 }
 
-async function selectPost(path: string) {
+async function openPath(path: string) {
   navigationError.value = ''
   const destination = router.resolve(path)
   if (router.currentRoute.value.fullPath === destination.fullPath) {
@@ -105,107 +69,86 @@ async function selectPost(path: string) {
     closeForNavigation()
   }
   catch {
-    navigationError.value = 'This post could not open. Try again.'
+    navigationError.value = 'This page could not open. Try again.'
   }
   finally {
     removeHook?.()
   }
 }
+
+function runCommand(command: PaletteCommand) {
+  const action = command.action
+  switch (action.kind) {
+    case 'navigate':
+      void openPath(action.path)
+      break
+    case 'theme':
+      toggleTheme()
+      paletteOpen.value = false
+      break
+    default: {
+      const exhaustive: never = action
+      return exhaustive
+    }
+  }
+}
 </script>
 
 <template>
-  <header class="site-header">
-    <a
-      href="/"
-      class="wordmark"
-      aria-label="Han, home"
-    >h<span class="accent">.</span></a>
-    <nav aria-label="Main navigation" class="site-nav">
-      <template v-for="command in navigationCommands" :key="command.key">
+  <header class="flex items-center gap-8 pt-10 pb-24 max-sm:gap-4 max-sm:pt-6 max-sm:pb-14">
+    <nav v-if="route.path !== '/'" aria-label="Main navigation" class="flex gap-6 small-label max-sm:gap-4">
+      <template v-for="command in navigationCommands" :key="command.label">
         <NuxtLink
           v-if="command.action.kind === 'navigate'"
           :to="command.action.path"
-          class="nav-link"
+          class="muted underline decoration-1 underline-offset-[.25em] py-[.65rem] transition-colors duration-150 hover:heading-color [&[aria-current]]:heading-color"
           :aria-current="route.path === command.action.path || (command.action.path === '/posts' && route.path.startsWith('/posts/')) ? 'page' : undefined"
         >
           {{ command.label }}
         </NuxtLink>
       </template>
     </nav>
-    <div class="site-tools">
+    <div class="flex items-center gap-1 ml-auto -mr-2">
       <button
-        v-for="command in toolCommands"
-        :id="command.action.kind === 'dialog' && command.action.view === 'search' ? 'site-search-button' : undefined"
-        :key="command.key"
+        id="site-search-button"
         type="button"
         class="tool-button"
-        :class="{ 'max-sm:hidden': command.key === '?' }"
-        :aria-label="command.label"
-        :title="`${command.label} (${command.key})`"
-        @click="execute(command)"
+        aria-label="Search"
+        title="Search"
+        @click="openPalette"
       >
-        <span v-if="command.key === '/'" i-ri-search-line aria-hidden="true" />
-        <span v-else-if="command.key === '?'" i-ri-keyboard-line aria-hidden="true" />
-        <span
-          v-else
-          i-ri-sun-line
-          class="dark:hidden"
-          aria-hidden="true"
-        />
-        <span
-          v-if="command.action.kind === 'theme'"
-          i-ri-moon-line
-          class="hidden dark:block"
-          aria-hidden="true"
-        />
+        <span i-ri-search-line aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        class="tool-button"
+        aria-label="Toggle theme"
+        title="Toggle theme"
+        @click="toggleTheme"
+      >
+        <span i-ri-sun-line class="dark:hidden" aria-hidden="true" />
+        <span i-ri-moon-line class="hidden dark:block" aria-hidden="true" />
       </button>
     </div>
   </header>
-  <DialogRoot :open="dialog !== 'closed'" @update:open="open => { if (!open) dialog = 'closed' }">
+  <DialogRoot v-model:open="paletteOpen">
     <DialogPortal>
-      <DialogOverlay class="dialog-overlay" />
+      <DialogOverlay class="fixed inset-0 bg-overlay z-50" />
       <DialogContent
-        class="site-dialog"
-        @open-auto-focus="focusDialog"
+        class="fixed top-[min(15vh,7rem)] left-1/2 -translate-x-1/2 w-[min(calc(100%-2rem),36rem)] max-h-75dvh flex flex-col canvas-surface border line-color shadow-[0_1rem_4rem_#0006] z-51"
+        @open-auto-focus="focusPalette"
         @close-auto-focus="restoreFocus"
         @escape-key-down="event => { if (event.isComposing) event.preventDefault() }"
       >
-        <div class="dialog-heading">
-          <DialogTitle>{{ dialog === 'search' ? 'Search posts' : 'Keyboard shortcuts' }}</DialogTitle>
-          <DialogClose as-child>
-            <button
-              id="site-dialog-close"
-              type="button"
-              class="tool-button"
-              aria-label="Close dialog"
-            >
-              <span i-ri-close-line aria-hidden="true" />
-            </button>
-          </DialogClose>
-        </div>
-        <DialogDescription class="dialog-description">
-          {{ dialog === 'search' ? 'Search titles, descriptions, and tags. Use Tab to choose a result.' : 'Use these keys when you are not typing in a field. Browser modifier shortcuts are unchanged.' }}
+        <DialogTitle class="sr-only">
+          Search
+        </DialogTitle>
+        <DialogDescription class="sr-only">
+          Search posts by title, description, or tag, or run a command. Use the arrow keys to choose and Enter to open.
         </DialogDescription>
-        <SearchPosts v-if="dialog === 'search'" @select="selectPost" />
-        <p v-if="navigationError" role="alert" class="dialog-description">
+        <CommandPalette @command="runCommand" @post="openPath" />
+        <p v-if="navigationError" role="alert" class="palette-status">
           {{ navigationError }}
-        </p>
-        <dl v-if="dialog === 'shortcuts'" class="shortcut-list">
-          <div v-for="command in siteCommands" :key="command.key" class="shortcut-row">
-            <dt>{{ command.label }}</dt>
-            <dd><kbd class="shortcut-key">{{ command.key }}</kbd></dd>
-          </div>
-          <div class="shortcut-row">
-            <dt>Close dialog</dt>
-            <dd><kbd class="shortcut-key">Esc</kbd></dd>
-          </div>
-        </dl>
-        <label class="shortcut-setting">
-          <input v-model="shortcutsEnabled" type="checkbox" class="accent-accent-light dark:accent-accent-dark">
-          Enable single-key shortcuts
-        </label>
-        <p class="dialog-note">
-          <kbd class="shortcut-key">Esc</kbd> to close
         </p>
       </DialogContent>
     </DialogPortal>

@@ -5,15 +5,13 @@ defineProps<{
 </script>
 
 <template>
-  <button
-    type="button"
-    class="
-        inline-flex items-center
-        interactive-surface muted hover:accent
-        px-2 py-1 rounded
-        text-sm group"
-  >
-    <span v-if="showClose" i-icon-park-outline-close-small class="muted mr-0.5 -ml-1 group-hover:text-current" />
+  <button type="button" class="inline-flex items-center small-label muted underline decoration-1 underline-offset-[.25em] transition-colors duration-150 hover:heading-color">
+    <span
+      v-if="showClose"
+      i-icon-park-outline-close-small
+      class="mr-0.5 -ml-1"
+      aria-hidden="true"
+    />
     <slot />
   </button>
 </template>

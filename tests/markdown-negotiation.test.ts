@@ -31,9 +31,9 @@ for (const [accept, expected] of cases) {
 }
 
 test('only content page paths participate, not assets or non-pages', () => {
-  for (const path of ['/', '/posts', '/posts/example', '/posts/example/', '/bookmarks'])
+  for (const path of ['/', '/posts', '/posts/example', '/posts/example/', '/talks'])
     assert.equal(isContentPagePath(path), true, path)
-  for (const path of ['/api/content/query', '/feed.xml', '/feed.atom', '/feed.json', '/robots.txt', '/sitemap.xml', '/favicon.ico', '/avatar.png', '/_nuxt/app.js', '/posts/_payload.json', '/posts/example.html', '/posts/example.md', '/public/design-review', '/design-review/', '/not-a-page', '/postscript'])
+  for (const path of ['/api/content/query', '/feed.xml', '/feed.atom', '/feed.json', '/robots.txt', '/sitemap.xml', '/favicon.ico', '/avatar.png', '/_nuxt/app.js', '/posts/_payload.json', '/posts/example.html', '/posts/example.md', '/public/design-review', '/design-review/', '/not-a-page', '/postscript', '/bookmarks', '/talks.md', '/talks/', '/talksx'])
     assert.equal(isContentPagePath(path), false, path)
 })
 

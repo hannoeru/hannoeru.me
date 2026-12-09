@@ -2,20 +2,12 @@
 layout: default
 ---
 
-:AboutMe
+::about-me
+I build developer tools, web platforms, and the infrastructure under them, from TypeScript to Kubernetes.
 
-Hi, I'm Han, a Software Engineer based in Tokyo, Japan.
+In open source, I created [vite-plugin-pages](https://github.com/hannoeru/vite-plugin-pages) and I'm a core member of [UnoCSS](https://unocss.dev/).
 
-I build software across the stack, with a focus on developer tooling, web platforms, cloud infrastructure, and applied AI. I enjoy working on problems that sit between application development and infrastructure, from TypeScript and modern web frameworks to Kubernetes, distributed systems, APIs, and developer experience.
+Lately I've been exploring how AI agents can work with large codebases: code analysis, context retrieval, and the tools around them.
 
-I'm active in open source and have contributed to the JavaScript and TypeScript ecosystem for years. I'm the creator of [vite-plugin-pages](https://github.com/hannoeru/vite-plugin-pages) and a core member of [UnoCSS](https://unocss.dev/).
-
-Recently, I've been exploring how LLMs and agentic systems can work with large, complex codebases, including code analysis, context retrieval, and developer tools built around AI.
-
-Outside of work, I like building and self-hosting things. My interests include Kubernetes, Linux, networking, virtualization, smart home automation, IoT, 3D printing, diving, snowboarding, climbing, and music.
-
-:RecentPosts
-
-***
-
-Connect with me on [GitHub](https://github.com/hannoeru) or [X](https://x.com/hannoeru).
+Outside work, I self-host things, automate my home, and 3D print. I also dive, snowboard, and climb.
+::

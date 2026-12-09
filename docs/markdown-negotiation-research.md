@@ -2,9 +2,9 @@
 
 ## Behavior
 
-A request for a page URL (`/`, `/posts`, `/posts/<slug>`, `/bookmarks`) gets Markdown when its `Accept` header prefers `text/markdown`. All other requests get the same static HTML as before. Both representations send `Vary: Accept`.
+A request for a page URL (`/`, `/posts`, `/posts/<slug>`, `/talks`) gets Markdown when its `Accept` header prefers `text/markdown`. All other requests get the same static HTML as before. Both representations send `Vary: Accept`.
 
-- Each page also has a direct Markdown URL: `/index.md`, `/posts.md`, `/posts/<slug>.md`, and `/bookmarks.md`. The HTML links to it with `<link rel="alternate" type="text/markdown">`.
+- Each page also has a direct Markdown URL: `/index.md`, `/posts.md`, `/posts/<slug>.md`, and `/talks.md`. The HTML links to it with `<link rel="alternate" type="text/markdown">`.
 - `/llms.txt` and `/llms-full.txt` list and contain the same Markdown.
 - Redirects, missing pages, feeds, images, payloads, and other assets do not negotiate.
 - Markdown for `/posts` lists every post. It does not apply the `?tags=` filter, because the static build cannot render one file for every tag combination.
@@ -14,7 +14,7 @@ A request for a page URL (`/`, `/posts`, `/posts/<slug>`, `/bookmarks`) gets Mar
 | Part | Owner | Role |
 | --- | --- | --- |
 | `.md` files, alternate links, `llms.txt` | `nuxt-ai-ready`, included in `@nuxtjs/seo` | Writes a Markdown twin for each prerendered page from the Nuxt Content body. |
-| `modules/page-markdown/` | This repository | Replaces the empty `<about-me>`, `<recent-posts>`, and `<list-posts>` tags in the home and archive Markdown. |
+| `modules/page-markdown/` | This repository | Replaces the empty `<about-me>` and `<list-posts>` tags in the home and archive Markdown. |
 | `worker/` | This repository | Chooses HTML or Markdown from `Accept` and serves the matching static file. |
 | `wrangler.jsonc` | This repository | Runs the Worker first only on page routes (`run_worker_first`). Other requests go straight to the assets. |
 

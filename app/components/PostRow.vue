@@ -4,7 +4,6 @@ const props = defineProps<{
     path: string
     title?: string
     description?: string
-    image?: string
     date?: Date | string
     lang?: string
   }
@@ -23,26 +22,23 @@ const description = computed(() => {
 </script>
 
 <template>
-  <NuxtLink :to="post.path" class="post-row group">
-    <NuxtPicture
-      v-if="post.image"
-      :src="post.image"
-      format="webp"
-      alt=""
-      width="112"
-      height="72"
-      sizes="80px sm:112px"
-      loading="lazy"
-      class="post-thumbnail"
-    />
-    <div class="post-row-content">
-      <div class="post-row-heading">
-        <span class="post-row-title" :lang="post.lang">{{ post.title }}</span>
-        <time v-if="post.date" class="post-time" :datetime="new Date(post.date).toISOString()">{{ formatDate(post.date) }}</time>
-      </div>
-      <p v-if="description" class="post-description" :lang="post.lang">
-        {{ description }}
-      </p>
-    </div>
-  </NuxtLink>
+  <article class="flex flex-col items-start" :lang="post.lang">
+    <time v-if="post.date" class="post-time" :datetime="new Date(post.date).toISOString()">{{ formatDate(post.date) }}</time>
+    <h3 class="mt-1">
+      <NuxtLink :to="post.path" class="font-sans text-[1.25rem] leading-[1.45] tracking-[-.03em] heading-color underline decoration-1 underline-offset-[.2em] decoration-muted-light dark:decoration-muted-dark transition-colors duration-150 hover:decoration-heading-light dark:hover:decoration-heading-dark">
+        {{ post.title }}
+      </NuxtLink>
+    </h3>
+    <p v-if="description" class="mt-3 reading-column">
+      {{ description }}
+    </p>
+    <NuxtLink
+      :to="post.path"
+      class="mt-2 small-label muted underline-link"
+      :aria-label="`Read more: ${post.title}`"
+      lang="en"
+    >
+      Read more
+    </NuxtLink>
+  </article>
 </template>

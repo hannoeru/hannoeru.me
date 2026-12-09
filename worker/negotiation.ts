@@ -10,7 +10,7 @@ export function selectRepresentation(accept: string | undefined): Representation
 export function isContentPagePath(pathname: string): boolean {
   if (/\/[^/]*\.[^/]*\/?$/.test(pathname))
     return false
-  return pathname === '/' || pathname === '/posts' || pathname.startsWith('/posts/') || pathname === '/bookmarks'
+  return pathname === '/' || pathname === '/posts' || pathname === '/talks' || pathname.startsWith('/posts/')
 }
 
 export function varyAccept(current: string | undefined): string {

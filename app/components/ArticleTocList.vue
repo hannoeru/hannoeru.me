@@ -14,7 +14,7 @@ defineProps<{
         :href="`#${link.id}`"
         :aria-current="link.id === activeId ? 'location' : undefined"
         :class="link.depth > 2 ? 'pl-6' : 'pl-3'"
-        class="block py-[.3rem] border-l line-color muted hover:text-heading-light dark:hover:text-heading-dark [&[aria-current]]:accent [&[aria-current]]:border-accent-light dark:[&[aria-current]]:border-accent-dark"
+        class="block py-[.3rem] border-l line-color muted transition-colors duration-150 hover:heading-color [&[aria-current]]:heading-color [&[aria-current]]:border-heading-light dark:[&[aria-current]]:border-heading-dark"
       >
         {{ link.text }}
       </a>

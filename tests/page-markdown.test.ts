@@ -10,16 +10,21 @@ const posts: ListedPost[] = Array.from({ length: 7 }, (_, index) => ({
   date: `${index < 3 ? 2026 : 2025}-01-0${7 - index}T00:00:00.000Z`,
 }))
 
-test('home replaces the identity and recent posts components and keeps the authored text', () => {
-  const generated = '---\ncanonical_url: "https://hannoeru.me/"\n---\n\n<about-me>\n\n\n\n</about-me>\n\nHi, I\'m Han.\n\n<recent-posts>\n\n\n\n</recent-posts>\n\n---\n\nConnect with me'
+test('home replaces the identity component and puts the authored bio under the heading', () => {
+  const generated = '---\ncanonical_url: "https://hannoeru.me/"\n---\n\n<about-me>\n\nI build developer tools.\n\n</about-me>\n'
   const markdown = expandPageComponents(generated, posts, siteUrl)
   assert.match(markdown, /^---\ncanonical_url/)
-  assert.match(markdown, /# Han（ハン）\n\nSoftware Engineer\n\nHi, I'm Han\./)
-  assert.match(markdown, /## Recent posts\n\n- 2026-01-07\. \[Post 0\]\(https:\/\/hannoeru\.me\/posts\/p0\)/)
-  assert.match(markdown, /\/posts\/p4\)/)
-  assert.doesNotMatch(markdown, /\/posts\/p5\)/)
-  assert.match(markdown, /\[All posts\]\(https:\/\/hannoeru\.me\/posts\)\n\n---\n\nConnect with me/)
-  assert.doesNotMatch(markdown, /<about-me>|<recent-posts>/)
+  assert.ok(markdown.includes([
+    '# Han is building developer tools in Tokyo.',
+    'I build developer tools.',
+    'Software Engineer · Tokyo, Japan',
+    '- [Read posts](https://hannoeru.me/posts)\n- [Talks](https://hannoeru.me/talks)',
+    'Open source:',
+    '- [vite-plugin-pages](https://github.com/hannoeru/vite-plugin-pages)\n- [UnoCSS](https://unocss.dev/)\n- [More](https://github.com/hannoeru)',
+  ].join('\n\n')))
+  assert.doesNotMatch(markdown, /Han（ハン）/)
+  assert.doesNotMatch(markdown, /Recent posts|\/posts\/p0\)/)
+  assert.doesNotMatch(markdown, /<about-me>/)
 })
 
 test('archive replaces the list component with dated links grouped by year in the given order', () => {
