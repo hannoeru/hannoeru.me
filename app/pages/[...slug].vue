@@ -7,6 +7,7 @@ const minTocSections = 4
 
 const isHome = computed(() => route.path === '/')
 const isPost = computed(() => page.value?.type === 'post')
+const talks = computed(() => route.path === '/talks' && page.value ? talkYears(page.value.body.value) : undefined)
 const tocLinks = computed(() => {
   const links = page.value?.body.toc?.links ?? []
   return isPost.value && links.length >= minTocSections ? links : []
@@ -64,7 +65,13 @@ if (!page.value) {
         <h1 class="display-text text-[clamp(2.75rem,6vw,4.5rem)] leading-[1.1]">
           {{ page.title }}
         </h1>
-        <TagSelectList v-if="$route.path === '/posts'" />
+        <template v-if="route.path === '/posts'">
+          <PostArchiveStatus />
+          <TagSelectList />
+        </template>
+        <p v-else-if="talks" class="list-total">
+          {{ countLabel(talks.reduce((count, year) => count + year.talks.length, 0), 'talk') }}
+        </p>
       </div>
     </header>
     <ArticleToc v-if="tocLinks.length" :links="tocLinks" />
@@ -78,7 +85,8 @@ if (!page.value) {
         }"
       />
     </div>
-    <ContentRenderer :value="page" />
+    <TalkList v-if="talks" :years="talks" />
+    <ContentRenderer v-else :value="page" />
     <footer v-if="isPost || page.tags" class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 mt-16 pt-6 border-t line-color">
       <div v-if="page.tags" class="flex flex-wrap items-center gap-x-4 gap-y-2">
         <span class="small-label muted">Tags</span>

@@ -10,15 +10,15 @@ const posts: ListedPost[] = Array.from({ length: 7 }, (_, index) => ({
   date: `${index < 3 ? 2026 : 2025}-01-0${7 - index}T00:00:00.000Z`,
 }))
 
-test('home replaces the identity component and puts the authored bio under the heading', () => {
+test('home replaces the identity component and puts the main links, then the authored bio, under the heading', () => {
   const generated = '---\ncanonical_url: "https://hannoeru.me/"\n---\n\n<about-me>\n\nI build developer tools.\n\n</about-me>\n'
   const markdown = expandPageComponents(generated, posts, siteUrl)
   assert.match(markdown, /^---\ncanonical_url/)
   assert.ok(markdown.includes([
     '# Han is building developer tools in Tokyo.',
+    '- [Read posts](https://hannoeru.me/posts)\n- [Talks](https://hannoeru.me/talks)',
     'I build developer tools.',
     'Software Engineer · Tokyo, Japan',
-    '- [Read posts](https://hannoeru.me/posts)\n- [Talks](https://hannoeru.me/talks)',
     'Open source:',
     '- [vite-plugin-pages](https://github.com/hannoeru/vite-plugin-pages)\n- [UnoCSS](https://unocss.dev/)\n- [More](https://github.com/hannoeru)',
   ].join('\n\n')))

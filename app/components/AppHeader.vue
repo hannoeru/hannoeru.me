@@ -101,8 +101,8 @@ function runCommand(command: PaletteCommand) {
         <NuxtLink
           v-if="command.action.kind === 'navigate'"
           :to="command.action.path"
-          class="muted underline decoration-1 underline-offset-[.25em] py-[.65rem] transition-colors duration-150 hover:heading-color [&[aria-current]]:heading-color"
-          :aria-current="route.path === command.action.path || (command.action.path === '/posts' && route.path.startsWith('/posts/')) ? 'page' : undefined"
+          class="muted underline-link py-[.65rem] [&[aria-current]]:(heading-color no-underline)"
+          :aria-current="route.path === command.action.path ? 'page' : command.action.path === '/posts' && route.path.startsWith('/posts/') ? 'true' : undefined"
         >
           {{ command.label }}
         </NuxtLink>

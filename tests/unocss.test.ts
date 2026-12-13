@@ -50,12 +50,13 @@ const navLink = await classCss('app/components/AppHeader.vue', /:to="command\.ac
 const dialog = await classCss('app/components/AppHeader.vue', /<DialogContent\s+class="([^"]*)"/)
 const heroTitle = await classCss('app/components/content/AboutMe.vue', /<h1 id="hero-title" class="([^"]*)"/)
 const heroLink = await classCss('app/components/content/AboutMe.vue', /<a\s[^>]*\sclass="([^"]*)"/)
-const heroLinks = await classCss('app/components/content/AboutMe.vue', /<div class="(grid [^"]*)"/)
 const articleTitle = await classCss('app/pages/[...slug].vue', /<h1 v-if="isPost" class="([^"]*)"/)
 const pageTitle = await classCss('app/pages/[...slug].vue', /<h1 class="([^"]*)"/)
 const pageContent = await classCss('app/pages/[...slug].vue', /<article[^>]*\sclass="([^"]*)"/)
 const postRow = await classCss('app/components/PostRow.vue', /<article class="([^"]*)"/)
 const postRowTitle = await classCss('app/components/PostRow.vue', /<NuxtLink :to="post\.path" class="([^"]*)"/)
+const talkTitle = await classCss('app/components/TalkList.vue', /<a\s[^>]*\sclass="([^"]*)"/)
+const surroundTitle = await classCss('app/components/PostSurround.vue', /<span class="(title-link[^"]*)"/)
 const codePanel = await classCss('app/components/content/ProsePre.vue', /<div class="([^"]*)"/)
 const codeCopy = await classCss('app/components/content/ProsePre.vue', /<button[^>]*\sclass="([^"]*)"/)
 const codeBody = await classCss('app/components/content/ProsePre.vue', /<pre :class="\['([^']*)'/)
@@ -139,6 +140,7 @@ test('links use underlines and gray levels instead of a color accent', async () 
   for (const declaration of [/text-decoration-line:underline/, /text-decoration-thickness:1px/, /text-underline-offset:\.25em/])
     assert.match(navLink, declaration)
   assert.match(navLink, /\.dark [^{]*\[aria-current\]\{[^}]*var\(--colors-heading-dark\)/)
+  assert.match(navLink, /\[aria-current\]\{text-decoration(?:-line)?:none;?\}/, 'the current page link has no underline')
   assert.match(navLink, /\.dark [^{]*:hover\{[^}]*var\(--colors-heading-dark\)/)
   assert.match(heroLink, /text-decoration-thickness:\.045em/)
   assert.match(heroLink, /text-decoration-color:[^;]*var\(--colors-muted-light\)/)
@@ -147,9 +149,10 @@ test('links use underlines and gray levels instead of a color accent', async () 
   assert.match(postRowTitle, /text-underline-offset:\.2em/)
   assert.match(postRowTitle, /\.dark [^{]*:hover\{[^}]*var\(--colors-heading-dark\)/)
   assert.match(await shortcutCss('prose-link'), /var\(--colors-heading-light\)[^}]*text-underline-offset:\.2em/)
-  assert.match(await shortcutCss('hero-link-list'), /\.hero-link-list a:hover\{[^}]*var\(--colors-heading-light\)/)
+  assert.match(await shortcutCss('underline-links'), /\.underline-links a:hover\{[^}]*var\(--colors-heading-light\)/)
+  assert.match(await shortcutCss('underline-links'), /\.underline-links a\{[^}]*text-decoration-line:underline/)
   assert.match(footerLinks, / a:hover\{[^}]*var\(--colors-heading-light\)/)
-  assert.doesNotMatch(css, /\.hero-link-list:hover/)
+  assert.doesNotMatch(css, /\.underline-links:hover/)
   assert.doesNotMatch(footerLinks, /[^a]:hover\{/)
 })
 
@@ -176,7 +179,36 @@ test('post rows have no thumbnail styles and stack their parts in one column', a
   assert.doesNotMatch(css, /post-thumbnail/)
   assert.match(postRow, /display:flex/)
   assert.match(postRow, /flex-direction:column/)
-  assert.match(await shortcutCss('post-list'), /gap:calc\(var\(--spacing\) \* 14\)/)
+  assert.match(await shortcutCss('entry-list'), /gap:calc\(var\(--spacing\) \* 14\)/)
+})
+
+test('post and talk lists share one list design without read more links', async () => {
+  for (const path of ['app/components/content/ListPosts.vue', 'app/components/TalkList.vue']) {
+    const source = sources.get(path) ?? ''
+    for (const shortcut of ['list-group', 'list-group-heading', 'entry-list'])
+      assert.match(source, new RegExp(`class="${shortcut}`), `${path} uses ${shortcut}`)
+  }
+  for (const path of ['app/components/PostRow.vue', 'app/components/TalkList.vue']) {
+    const source = sources.get(path) ?? ''
+    for (const shortcut of ['entry', 'entry-title', 'entry-description', 'post-time'])
+      assert.match(source, new RegExp(`class="[^"]*\\b${shortcut}\\b`), `${path} uses ${shortcut}`)
+  }
+  assert.doesNotMatch([...sources.values()].join('\n'), /read more/i)
+
+  const groupHeading = await shortcutCss('list-group-heading')
+  assert.match(groupHeading, /justify-content:space-between/)
+  assert.match(groupHeading, /border-bottom-width:1px/)
+  assert.match(groupHeading, /\.dark \.list-group-heading\{[^}]*var\(--colors-line-dark\)/)
+  assert.match(groupHeading, /\.dark \.list-group-heading\{[^}]*var\(--colors-heading-dark\)/)
+  assert.match(await shortcutCss('list-total'), /text-transform:uppercase/)
+
+  assert.equal(talkTitle, postRowTitle)
+  for (const title of [postRowTitle, surroundTitle]) {
+    assert.match(title, /font-family:var\(--font-sans\)/)
+    assert.doesNotMatch(title, /font-weight/)
+  }
+  assert.match(postRowTitle, /font-size:1\.25rem/)
+  assert.match(surroundTitle, /font-size:1\.125rem/)
 })
 
 test('generic generated media rules have zero element specificity', () => {
@@ -188,8 +220,6 @@ test('generic generated media rules have zero element specificity', () => {
 
 test('generated media rules preserve the 560px boundary and compact controls', () => {
   assert.match(shell, /width:min\(calc\(100% - 3rem\),68rem\)/)
-  assert.match(heroLinks, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/)
-  assert.match(mobile(heroLinks), /grid-template-columns:repeat\(1,minmax\(0,1fr\)\)/)
   assert.match(mobile(codeCopy), /min-height:calc\(var\(--spacing\) \* 11\)/)
   hasRule(mobile(codeBody), />code$/, /padding-inline:calc\(var\(--spacing\) \* 4\)/)
   hasRule(mobile(codeBody), / \.line$/, /margin-inline:calc\(var\(--spacing\) \* -4\)/)
