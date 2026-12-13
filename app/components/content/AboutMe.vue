@@ -8,34 +8,32 @@
         rel="noopener noreferrer"
       >developer tools</a> in Tokyo.
     </h1>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2 list-none p-0 mt-6 mb-16 small-label underline-links max-sm:mb-12">
+      <li><NuxtLink to="/posts">Read posts</NuxtLink></li>
+      <li><NuxtLink to="/talks">Talks</NuxtLink></li>
+    </ul>
     <div class="reading-column mb-16 max-sm:mb-12">
       <slot />
     </div>
     <p class="small-label heading-color mb-4">
       Software Engineer · Tokyo, Japan
     </p>
-    <div class="grid grid-cols-2 gap-x-8 small-label [@media(max-width:560px)]:grid-cols-1 [@media(max-width:560px)]:gap-y-6">
-      <ul class="hero-link-list">
-        <li><NuxtLink to="/posts">Read posts</NuxtLink></li>
-        <li><NuxtLink to="/talks">Talks</NuxtLink></li>
+    <div class="small-label">
+      <p id="open-source" class="body-color">
+        Open source
+      </p>
+      <ul class="flex flex-col list-none m-0 p-0 underline-links" aria-labelledby="open-source">
+        <li><a href="https://github.com/hannoeru/vite-plugin-pages" target="_blank" rel="noopener noreferrer">vite-plugin-pages</a></li>
+        <li><a href="https://unocss.dev/" target="_blank" rel="noopener noreferrer">UnoCSS</a></li>
+        <li>
+          <a
+            href="https://github.com/hannoeru"
+            class="muted"
+            target="_blank"
+            rel="noopener noreferrer"
+          >More</a>
+        </li>
       </ul>
-      <div>
-        <p id="open-source" class="body-color">
-          Open source
-        </p>
-        <ul class="hero-link-list" aria-labelledby="open-source">
-          <li><a href="https://github.com/hannoeru/vite-plugin-pages" target="_blank" rel="noopener noreferrer">vite-plugin-pages</a></li>
-          <li><a href="https://unocss.dev/" target="_blank" rel="noopener noreferrer">UnoCSS</a></li>
-          <li>
-            <a
-              href="https://github.com/hannoeru"
-              class="muted"
-              target="_blank"
-              rel="noopener noreferrer"
-            >More</a>
-          </li>
-        </ul>
-      </div>
     </div>
   </section>
 </template>

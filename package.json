@@ -29,6 +29,7 @@
     "@nuxt/image": "^2.2.1",
     "@nuxtjs/color-mode": "^4.2.0",
     "@nuxtjs/seo": "6.1.0",
+    "@shikijs/themes": "4.6.0",
     "@takumi-rs/wasm": "^2.22.1",
     "@types/negotiator": "0.6.5",
     "@unocss/nuxt": "^66.13.1",

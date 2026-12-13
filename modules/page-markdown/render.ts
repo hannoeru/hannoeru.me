@@ -36,9 +36,9 @@ export function renderAboutMe(siteUrl: string, bio: string): string {
   const site = (path: string) => new URL(path, siteUrl).href
   return [
     '# Han is building developer tools in Tokyo.',
+    `- [Read posts](${site('/posts')})\n- [Talks](${site('/talks')})`,
     ...bio.trim() ? [bio.trim()] : [],
     'Software Engineer · Tokyo, Japan',
-    `- [Read posts](${site('/posts')})\n- [Talks](${site('/talks')})`,
     'Open source:',
     '- [vite-plugin-pages](https://github.com/hannoeru/vite-plugin-pages)\n- [UnoCSS](https://unocss.dev/)\n- [More](https://github.com/hannoeru)',
   ].join('\n\n')

@@ -198,6 +198,9 @@ importers:
       '@nuxtjs/seo':
         specifier: 6.1.0
         version: 6.1.0(39b643b568c7e5e5c3137e6fea2ee25e)
+      '@shikijs/themes':
+        specifier: 4.6.0
+        version: 4.6.0
       '@takumi-rs/wasm':
         specifier: ^2.22.1
         version: 2.22.1(csstype@3.2.4)

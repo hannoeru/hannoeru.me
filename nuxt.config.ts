@@ -1,6 +1,7 @@
 import type { NuxtConfig } from 'nuxt/schema'
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { lightCodeTheme } from './shared/code-theme'
 import { legacyRedirects } from './shared/legacy-redirects'
 
 // Do not emit static HTML for old URLs: Cloudflare assets can otherwise
@@ -81,8 +82,8 @@ export default defineNuxtConfig({
         highlight: {
           theme: {
             dark: 'github-dark-default',
-            light: 'github-light',
-            default: 'github-light',
+            light: lightCodeTheme,
+            default: lightCodeTheme,
           },
         },
       },
@@ -91,6 +92,12 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       domain: 'https://hannoeru.me',
+      // MDC copies the highlight options into the public config. Theme names keep the full Shiki theme out of every page payload.
+      mdc: {
+        highlight: {
+          theme: { light: lightCodeTheme.name, default: lightCodeTheme.name },
+        },
+      },
     },
   },
   // reka-ui imports Vue directly. Bundling it into the server build keeps
