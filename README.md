@@ -2,10 +2,23 @@
 
 my personal website powered by [Nuxt v4](https://nuxt.com/)
 
-`pnpm generate` or `pnpm build` (the Nuxt `static` preset) creates the static site in `.output/public`.
-`pnpm exec wrangler dev` serves these assets locally with Cloudflare's redirect and 404 rules.
-The build also writes a Markdown copy of each page next to its HTML, for example `/posts/<slug>.md`. A small Worker in `worker/` runs before the assets only on page routes. When a request's `Accept` header prefers `text/markdown`, it returns the Markdown copy; otherwise it returns the static asset unchanged. `pnpm test:agent` checks this behavior against the built site.
-Cloudflare Workers Builds runs `pnpm build` and deploys the assets and the Worker to `blog` with the root `wrangler.jsonc`, which also has the empty `previews` block that `wrangler preview` needs for non-production branches.
+## Build and preview
+
+Run `pnpm dev` for development. Run `pnpm build` or `pnpm generate` to prerender the site into `.output/public`. Use `pnpm preview` to view it locally.
+
+Page URLs serve HTML. Each page links to its [Markdown file](docs/static-markdown.md). Run `pnpm test:seo` and `pnpm test:agent` after building to check the Cloudflare asset rules and Markdown links.
+
+## Cloudflare Workers Builds
+
+Use these commands for the `blog` Worker from the repository root.
+
+| Setting | Command |
+| --- | --- |
+| Build | `pnpm build` |
+| Production deploy | `pnpm run deploy` |
+| Non-production deploy | `pnpm run deploy:preview` |
+
+Both deploy scripts pass [the static directory](https://developers.cloudflare.com/cf/projects/#deploy-a-static-assets-directory) directly to `cf`. Run `pnpm run deploy --dry-run` after building to validate the assets without publishing them.
 
 ## Notes
 

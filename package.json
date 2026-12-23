@@ -8,6 +8,8 @@
   "scripts": {
     "prepare": "nuxt prepare",
     "build": "nuxt build",
+    "deploy": "cf deploy .output/public",
+    "deploy:preview": "cf previews deploy .output/public",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
@@ -31,17 +33,17 @@
     "@nuxtjs/seo": "6.2.1",
     "@shikijs/themes": "4.6.1",
     "@takumi-rs/wasm": "^2.23.2",
-    "@types/negotiator": "0.6.5",
     "@unocss/nuxt": "^66.14.0",
     "@unocss/preset-icons": "^66.14.0",
     "@unocss/transformer-directives": "^66.14.0",
     "@unocss/transformer-variant-group": "^66.14.0",
     "@vueuse/nuxt": "^15.1.0",
+    "cf": "^1.2.0",
     "dayjs": "^1.11.23",
     "devframe": "1.5.0",
     "eslint": "^10.17.0",
     "feed": "^6.0.0",
-    "negotiator": "1.1.0",
+    "miniflare": "5.20261216.0",
     "nuxt": "^4.7.1",
     "nuxt-skills": "github:onmax/nuxt-skills#e504c9b90abd3c41ab1b10470363f6cd50b7a6f8",
     "reka-ui": "^2.12.0",
@@ -50,7 +52,6 @@
     "typescript": "^6.0.3",
     "unocss": "^66.14.0",
     "vue-tsc": "^3.4.3",
-    "wrangler": "^4.176.0",
     "zod": "^4.6.7"
   }
 }
