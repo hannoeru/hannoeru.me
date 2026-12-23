@@ -4,9 +4,9 @@ my personal website powered by [Nuxt v4](https://nuxt.com/)
 
 ## Build and preview
 
-Run `pnpm dev` for Nuxt development. Run `pnpm build` or `pnpm generate` to prerender the site into `.output/public`. The Cloudflare Vite plugin packages those files and the existing Worker as Build Output in `.cloudflare/output`.
+Run `pnpm dev` for development. Run `pnpm build` or `pnpm generate` to prerender the site into `.output/public`. Use `pnpm preview` to view it locally.
 
-Run `pnpm preview` to serve that build locally with Cloudflare's redirect and 404 rules. On page routes the Worker serves the matching Markdown file when the request prefers `text/markdown`. Run `pnpm test:seo` and `pnpm test:agent` to check the built site.
+Page URLs serve HTML. Each page links to its [Markdown file](docs/static-markdown.md). Run `pnpm test:seo` and `pnpm test:agent` after building to check the Cloudflare asset rules and Markdown links.
 
 ## Cloudflare Workers Builds
 
@@ -18,7 +18,7 @@ Use these commands for the `blog` Worker from the repository root.
 | Production deploy | `pnpm run deploy` |
 | Non-production deploy | `pnpm run deploy:preview` |
 
-After the build, run `pnpm run deploy --dry-run` to validate the package locally. The deploy scripts use [cf with prebuilt output](https://developers.cloudflare.com/cf/projects/#deploy-a-prebuilt-build) so Nuxt keeps its static preset. The preview script repackages the same static files with Cloudflare's preview flag.
+Both deploy scripts pass [the static directory](https://developers.cloudflare.com/cf/projects/#deploy-a-static-assets-directory) directly to `cf`. Run `pnpm run deploy --dry-run` after building to validate the assets without publishing them.
 
 ## Notes
 

@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { access, readFile, readdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { preview } from 'vite'
 import { legacyRedirects } from '../shared/legacy-redirects.ts'
+import { serveAssets } from './static-assets.mjs'
 
 const output = resolve('.output/public')
 const origin = 'https://hannoeru.me'
@@ -85,8 +85,8 @@ for (const path of Object.keys(legacyRedirects)) {
   }
 }
 
-const server = process.env.SEO_BASE_URL ? undefined : await preview({ preview: { host: '127.0.0.1', port: 0 } })
-const baseUrl = process.env.SEO_BASE_URL || server.resolvedUrls.local[0]
+const server = process.env.SEO_BASE_URL ? undefined : serveAssets()
+const baseUrl = process.env.SEO_BASE_URL || await server.ready
 
 async function request(path) {
   return fetch(new URL(path, baseUrl), { redirect: 'manual', signal: AbortSignal.timeout(10000) })
@@ -139,5 +139,5 @@ try {
   console.log(`SEO checks passed: static artifacts, ${expected.length} canonical pages, ${Object.keys(legacyRedirects).length} permanent redirects, and 404 responses.`)
 }
 finally {
-  await server?.close()
+  await server?.dispose()
 }

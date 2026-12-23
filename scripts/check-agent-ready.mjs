@@ -1,117 +1,50 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
 import { after, test } from 'node:test'
-import { preview } from 'vite'
+import { serveAssets } from './static-assets.mjs'
 
-const markdownAccept = 'text/markdown'
-const browserAccept = 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
-const newestPath = '/posts/control-lg-webos-tv-with-apple-remote-home-assistant'
-const chinesePath = '/posts/vue-js-veevalidate-3-chinese-language'
-const pages = ['/', '/posts', '/talks', newestPath, chinesePath]
+const server = process.env.BLOG_URL ? undefined : serveAssets()
+after(() => server?.dispose())
+const baseUrl = process.env.BLOG_URL || await server.ready
 
-const server = process.env.BLOG_URL ? undefined : await preview({ preview: { host: '127.0.0.1', port: 0 } })
-const baseUrl = process.env.BLOG_URL || server.resolvedUrls.local[0]
-after(() => server?.close())
-
-function request(path, { accept, method = 'GET', headers = {} } = {}) {
-  return fetch(new URL(path, baseUrl), {
-    method,
-    redirect: 'manual',
-    headers: { ...headers, ...(accept === undefined ? {} : { Accept: accept }) },
-  })
-}
-
-async function checkRepresentation(response, representation, label) {
-  assert.equal(response.status, 200, label)
-  assert.match(response.headers.get('content-type') ?? '', representation === 'markdown' ? /^text\/markdown;\s*charset=utf-8$/i : /^text\/html/, label)
-  assert.ok((response.headers.get('vary') ?? '').toLowerCase().split(',').map(value => value.trim()).includes('accept'), `Vary: Accept on ${label}`)
+async function markdown(path) {
+  const response = await fetch(new URL(path, baseUrl), { redirect: 'manual' })
+  assert.equal(response.status, 200, path)
+  assert.match(response.headers.get('content-type') ?? '', /^text\/markdown\b/i, path)
   return response.text()
 }
 
-for (const path of pages) {
-  test(`${path} negotiates by Accept quality, and HEAD matches GET`, async () => {
-    const cases = [
-      [undefined, 'html'],
-      [browserAccept, 'html'],
-      [markdownAccept, 'markdown'],
-      ['*/*', 'html'],
-      ['text/markdown;q=0, */*;q=1', 'html'],
-      ['text/markdown;q=0.4, text/html;q=0.9', 'html'],
-      ['text/markdown;q=0.9, text/html;q=0.4', 'markdown'],
-      ['text/html;q=0, text/markdown;q=1', 'markdown'],
-      ['application/json', 'html'],
-    ]
-    for (const [accept, representation] of cases)
-      await checkRepresentation(await request(path, { accept }), representation, `${path}: ${accept ?? '(missing Accept)'}`)
-    for (const [accept, representation] of [[undefined, 'html'], [markdownAccept, 'markdown']]) {
-      const head = await request(path, { accept, method: 'HEAD' })
-      assert.equal(await checkRepresentation(head, representation, `HEAD ${path}`), '')
-    }
-  })
-}
-
-test('Markdown matches the generated twin files and expands the component-backed pages', async () => {
+test('every HTML page links to its static Markdown file', async () => {
+  const sitemap = await readFile('.output/public/sitemap.xml', 'utf8')
+  const pages = [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname)
+  assert.ok(pages.includes('/'))
   for (const path of pages) {
-    const file = resolve('.output/public', `${path === '/' ? 'index' : path.slice(1)}.md`)
-    assert.equal(await checkRepresentation(await request(path, { accept: markdownAccept }), 'markdown', path), await readFile(file, 'utf8'), path)
+    const response = await fetch(new URL(path, baseUrl), { headers: { Accept: 'text/markdown' }, redirect: 'manual' })
+    assert.equal(response.status, 200, path)
+    assert.match(response.headers.get('content-type') ?? '', /^text\/html\b/i, path)
+    const file = path === '/' ? '/index.md' : `${path}.md`
+    const html = await response.text()
+    assert.ok(html.includes(`<link rel="alternate" type="text/markdown" href="${file}"`), path)
+    assert.equal(await markdown(file), await readFile(`.output/public${file}`, 'utf8'), file)
   }
-  const home = await (await request('/', { accept: markdownAccept })).text()
+})
+
+test('Markdown expands the home page and archive and preserves talk links and code fences', async () => {
+  const home = await markdown('/index.md')
   assert.match(home, /^# Han is building developer tools in Tokyo\.\n\n- \[Read posts\]\(https:\/\/hannoeru\.me\/posts\)\n- \[Talks\]\(https:\/\/hannoeru\.me\/talks\)\n\nI build developer tools, web platforms, and the infrastructure under them, from TypeScript to Kubernetes\.\n\n[^]*\n\nSoftware Engineer · Tokyo, Japan\n\nOpen source:\n\n- \[vite-plugin-pages\]\(https:\/\/github\.com\/hannoeru\/vite-plugin-pages\)\n- \[UnoCSS\]\(https:\/\/unocss\.dev\/\)\n- \[More\]\(https:\/\/github\.com\/hannoeru\)$/m)
   assert.doesNotMatch(home, /Recent posts/)
-  const archive = await (await request('/posts', { accept: markdownAccept })).text()
+  const archive = await markdown('/posts.md')
   assert.equal(archive.match(/^- \d{4}-\d{2}-\d{2}\. \[/gm)?.length, 35)
-  const talks = await (await request('/talks', { accept: markdownAccept })).text()
+  const talks = await markdown('/talks.md')
   assert.deepEqual(talks.match(/^## .+$/gm)?.slice(0, 3), ['## 2026', '## 2025', '## 2024'])
   assert.deepEqual(talks.match(/^### .+$/gm), ['### [Why Your Agent Writes Trash](https://talks.hannoeru.me/2026/agent-writes-trash/)', '### [Bringing OpenTelemetry to Nuxt 3](https://talks.hannoeru.me/2025/opentelemetry-nuxt/)', '### [Trunk-based Development with AWS CDK](https://talks.hannoeru.me/2025/trunk-based-cdk/)', '### [Journey to becoming an Open Source Contributor](https://talks.hannoeru.me/2024/open-source-contributor/)'])
-  const chinese = await (await request(chinesePath, { accept: markdownAccept })).text()
+  const chinese = await markdown('/posts/vue-js-veevalidate-3-chinese-language.md')
   assert.match(chinese, /```js \[main.js\]/)
   for (const text of [home, archive])
     assert.doesNotMatch(text, /<about-me>|<list-posts>/)
 })
 
-test('HTML validators do not produce a Markdown 304', async () => {
-  const html = await request(newestPath, { accept: browserAccept })
-  await html.arrayBuffer()
-  const response = await request(newestPath, {
-    accept: markdownAccept,
-    headers: { 'If-None-Match': html.headers.get('etag') ?? '"html"', 'If-Modified-Since': html.headers.get('last-modified') ?? new Date().toUTCString() },
-  })
-  await checkRepresentation(response, 'markdown', newestPath)
-})
-
-test('legacy redirects, trailing slashes, and unknown pages behave like HTML', async () => {
-  const legacy = encodeURI('/posts/【vue-js】veevalidate-3-0-使用方法＆導入中文語系')
-  for (const path of [legacy, '/posts/', `${newestPath}/`, '/talks/', '/bookmarks', '/posts/not-a-real-post', '/not-a-real-page', '/posts/%']) {
-    const html = await request(path, { accept: browserAccept })
-    const markdown = await request(path, { accept: markdownAccept })
-    assert.equal(markdown.status, html.status, path)
-    assert.equal(markdown.headers.get('location'), html.headers.get('location'), path)
-    assert.doesNotMatch(markdown.headers.get('content-type') ?? '', /^text\/markdown/, path)
-  }
-  assert.equal((await request(legacy, { accept: markdownAccept })).headers.get('location'), chinesePath)
-})
-
-test('feeds, robots, assets, and payloads do not negotiate', async () => {
-  for (const path of ['/feed.xml', '/robots.txt', '/sitemap.xml', '/favicon.ico', '/posts/_payload.json', `${newestPath}.md`]) {
-    const baseline = await request(path)
-    const markdown = await request(path, { accept: markdownAccept })
-    assert.equal(markdown.status, baseline.status, path)
-    assert.equal(markdown.headers.get('content-type'), baseline.headers.get('content-type'), path)
-    assert.deepEqual(Buffer.from(await markdown.arrayBuffer()), Buffer.from(await baseline.arrayBuffer()), path)
-  }
-})
-
-test('non-GET methods keep the static asset behavior', async () => {
-  for (const method of ['POST', 'OPTIONS']) {
-    const baseline = await request('/', { method })
-    const markdown = await request('/', { method, accept: markdownAccept })
-    assert.equal(markdown.status, baseline.status, method)
-    assert.doesNotMatch(markdown.headers.get('content-type') ?? '', /^text\/markdown/, method)
-  }
-})
-
 test('robots keeps the author Content-Signal directive', async () => {
-  const text = await (await request('/robots.txt')).text()
+  const text = await (await fetch(new URL('/robots.txt', baseUrl))).text()
   assert.match(text, /^Content-Signal:\s*ai-train=no,\s*search=yes,\s*ai-input=no\s*$/m)
 })
