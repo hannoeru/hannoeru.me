@@ -1,11 +1,8 @@
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
-import { once } from 'node:events'
 import { readFile } from 'node:fs/promises'
-import { createServer } from 'node:net'
 import { resolve } from 'node:path'
-import { after, before, test } from 'node:test'
-import { setTimeout } from 'node:timers/promises'
+import { after, test } from 'node:test'
+import { preview } from 'vite'
 
 const markdownAccept = 'text/markdown'
 const browserAccept = 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
@@ -13,27 +10,9 @@ const newestPath = '/posts/control-lg-webos-tv-with-apple-remote-home-assistant'
 const chinesePath = '/posts/vue-js-veevalidate-3-chinese-language'
 const pages = ['/', '/posts', '/talks', newestPath, chinesePath]
 
-const listener = createServer()
-listener.listen(0, '127.0.0.1')
-await once(listener, 'listening')
-const port = listener.address().port
-listener.close()
-const baseUrl = process.env.BLOG_URL || `http://127.0.0.1:${port}`
-
-let wrangler
-before(async () => {
-  if (process.env.BLOG_URL)
-    return
-  wrangler = spawn(process.execPath, [resolve('node_modules/wrangler/bin/wrangler.js'), 'dev', '--config', 'wrangler.jsonc', '--port', String(port), '--ip', '127.0.0.1'], { stdio: 'ignore' })
-  const deadline = Date.now() + 60000
-  while (Date.now() < deadline) {
-    if (await fetch(baseUrl).then(response => response.ok, () => false))
-      return
-    await setTimeout(250)
-  }
-  throw new Error('wrangler dev did not become ready')
-})
-after(() => wrangler?.kill())
+const server = process.env.BLOG_URL ? undefined : await preview({ preview: { host: '127.0.0.1', port: 0 } })
+const baseUrl = process.env.BLOG_URL || server.resolvedUrls.local[0]
+after(() => server?.close())
 
 function request(path, { accept, method = 'GET', headers = {} } = {}) {
   return fetch(new URL(path, baseUrl), {

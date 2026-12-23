@@ -47,6 +47,9 @@ jobs:
       - name: Test build
         run: pnpm generate
 
+      - name: Validate Cloudflare build output
+        run: pnpm run deploy --dry-run
+
       - name: Check static artifacts, canonicals, and redirects
         run: pnpm test:seo
 

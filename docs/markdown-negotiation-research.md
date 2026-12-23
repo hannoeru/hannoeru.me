@@ -16,7 +16,7 @@ A request for a page URL (`/`, `/posts`, `/posts/<slug>`, `/talks`) gets Markdow
 | `.md` files, alternate links, `llms.txt` | `nuxt-ai-ready`, included in `@nuxtjs/seo` | Writes a Markdown twin for each prerendered page from the Nuxt Content body. |
 | `modules/page-markdown/` | This repository | Replaces the empty `<about-me>` and `<list-posts>` tags in the home and archive Markdown. |
 | `worker/` | This repository | Chooses HTML or Markdown from `Accept` and serves the matching static file. |
-| `wrangler.jsonc` | This repository | Runs the Worker first only on page routes (`run_worker_first`). Other requests go straight to the assets. |
+| `cloudflare.config.ts` | This repository | Runs the Worker first only on page routes (`runWorkerFirst`). Other requests go straight to the assets. |
 
 ## Why these choices
 
@@ -38,4 +38,4 @@ Cloudflare's managed [Markdown for Agents](https://developers.cloudflare.com/fun
 
 `pnpm test` covers `Accept` selection (`tests/markdown-negotiation.test.ts`) and the home and archive expansion (`tests/page-markdown.test.ts`).
 
-After `pnpm build`, `pnpm test:agent` starts `wrangler dev` with the root `wrangler.jsonc`, so the real Worker and the asset rules run. It checks format selection, HEAD, `Vary`, the served bytes against the `.md` files, validators, redirects, trailing slashes, 404 pages, non-page assets, other methods, and the robots `Content-Signal` line. Set `BLOG_URL` to check a deployed site instead.
+After `pnpm build`, `pnpm test:agent` starts Vite preview with the Cloudflare plugin, so the real Worker and the asset rules run. It checks format selection, HEAD, `Vary`, the served bytes against the `.md` files, validators, redirects, trailing slashes, 404 pages, non-page assets, other methods, and the robots `Content-Signal` line. Set `BLOG_URL` to check a deployed site instead.

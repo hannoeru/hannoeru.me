@@ -1,20 +1,11 @@
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
-import { once } from 'node:events'
 import { access, readFile, readdir } from 'node:fs/promises'
-import { createServer } from 'node:net'
 import { resolve } from 'node:path'
-import { setTimeout } from 'node:timers/promises'
+import { preview } from 'vite'
 import { legacyRedirects } from '../shared/legacy-redirects.ts'
 
 const output = resolve('.output/public')
 const origin = 'https://hannoeru.me'
-const listener = createServer()
-listener.listen(0, '127.0.0.1')
-await once(listener, 'listening')
-const port = listener.address().port
-await new Promise((resolve, reject) => listener.close(error => error ? reject(error) : resolve()))
-const baseUrl = process.env.SEO_BASE_URL || `http://127.0.0.1:${port}`
 const files = await readdir(output, { recursive: true })
 for (const file of ['index.html', '404.html', 'feed.xml', 'feed.atom', 'feed.json', 'robots.txt', 'sitemap.xml', '_redirects']) {
   const contents = await readFile(resolve(output, file), 'utf8')
@@ -94,42 +85,14 @@ for (const path of Object.keys(legacyRedirects)) {
   }
 }
 
-let logs = ''
-let startupError
-const server = process.env.SEO_BASE_URL
-  ? undefined
-  : spawn(process.execPath, [resolve('node_modules/wrangler/bin/wrangler.js'), 'dev', '--config', 'wrangler.jsonc', '--port', String(port), '--ip', '127.0.0.1'], {
-      env: { ...process.env, WRANGLER_SEND_METRICS: 'false' },
-      stdio: ['ignore', 'pipe', 'pipe'],
-    })
-server?.stdout.on('data', chunk => logs += chunk)
-server?.stderr.on('data', chunk => logs += chunk)
-server?.on('error', error => startupError = error)
+const server = process.env.SEO_BASE_URL ? undefined : await preview({ preview: { host: '127.0.0.1', port: 0 } })
+const baseUrl = process.env.SEO_BASE_URL || server.resolvedUrls.local[0]
 
 async function request(path) {
   return fetch(new URL(path, baseUrl), { redirect: 'manual', signal: AbortSignal.timeout(10000) })
 }
 
 try {
-  let ready = false
-  for (let attempt = 0; attempt < 60; attempt++) {
-    try {
-      const response = await request('/robots.txt')
-      await response.arrayBuffer()
-      if (response.status === 200) {
-        ready = true
-        break
-      }
-    }
-    catch {
-      // Wrangler can refuse connections until its asset server is ready.
-    }
-    if (startupError || (server && (server.exitCode !== null || server.signalCode !== null)))
-      break
-    await setTimeout(500)
-  }
-  assert.ok(ready, `Static asset server did not become ready: ${startupError || ''}\n${logs}`)
-
   for (const path of expected) {
     const response = await request(path)
     assert.equal(response.status, 200, `static page at ${path}`)
@@ -176,9 +139,5 @@ try {
   console.log(`SEO checks passed: static artifacts, ${expected.length} canonical pages, ${Object.keys(legacyRedirects).length} permanent redirects, and 404 responses.`)
 }
 finally {
-  if (server?.pid && server.exitCode === null && server.signalCode === null) {
-    const exited = once(server, 'exit')
-    server.kill('SIGTERM')
-    await exited
-  }
+  await server?.close()
 }

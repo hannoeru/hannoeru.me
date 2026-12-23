@@ -14,7 +14,7 @@ pnpm test:seo
 
 The check compares sitemap page URLs with the content routes, checks one
 self-referencing canonical and a heading in every generated page, rejects
-legacy HTML assets, and starts the built Worker with local Wrangler bindings.
+legacy HTML assets, and runs the built Worker with the Cloudflare Vite plugin.
 It checks every old URL with upper- and lowercase percent escapes, query-string
 preservation, its destination, and the archive filter canonical.
 
